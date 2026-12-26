@@ -1,233 +1,318 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { criarLivro, validarLivro } from '../models/book';
 import { calculateMetrics } from '../utils/metrics';
+import { useAuth } from '../context/AuthContext';
+import { supabase } from '../lib/supabase';
 
-const API_URL = 'http://localhost:5000/api';
+function sanitizeBookPayload(item, userId) {
+  const possui = !!item.possui_o_livro;
+  const eColecao = !!item.e_colecao;
+
+  return {
+    user_id: userId,
+    titulo: (item.titulo || '').trim(),
+    autor: (item.autor || '').trim(),
+    tipo_midia: ['Livro', 'HQ', 'Mangá', 'Audiobook'].includes(item.tipo_midia)
+      ? item.tipo_midia
+      : 'Livro',
+    total_paginas: Math.max(1, Number(item.total_paginas) || 1),
+    status_leitura: ['Não Lido', 'Lendo', 'Lido'].includes(item.status_leitura)
+      ? item.status_leitura
+      : 'Não Lido',
+    pagina_atual: Math.max(0, Number(item.pagina_atual) || 0),
+    data_inicio: item.data_inicio || null,
+    data_termino: item.data_termino || null,
+    possui_o_livro: possui,
+    formato: possui ? item.formato || null : null,
+    e_colecao: eColecao,
+    nome_colecao: eColecao ? (item.nome_colecao || '').trim() || null : null,
+    volume_colecao: eColecao ? item.volume_colecao || null : null
+  };
+}
 
 /**
- * Hook especializado para gerenciar o estado dos livros do Libris integrando com o backend MongoDB e expor métricas agregadas.
+ * Hook especializado para gerenciar o estado dos livros do Libris integrando com o Supabase Postgres e expor métricas agregadas.
  */
 export function useBooks() {
+  const { user } = useAuth();
   const [books, setBooks] = useState([]);
+  const [achievementsCatalog, setAchievementsCatalog] = useState([]);
+  const [unlockedAchievementIds, setUnlockedAchievementIds] = useState(() => new Set());
   const [isLoading, setIsLoading] = useState(true);
 
-  // Carrega todos os livros do banco de dados na inicialização
+  // Carrega livros, catálogo de conquistas e conquistas desbloqueadas do usuário logado
   useEffect(() => {
-    fetch(`${API_URL}/books`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error('Falha ao obter livros do servidor backend.');
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setBooks(data);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        console.error("[Libris] Erro ao carregar livros do MongoDB:", err);
-        setIsLoading(false);
-      });
-  }, []);
+    if (!user?.id) {
+      setBooks([]);
+      setUnlockedAchievementIds(new Set());
+      setIsLoading(false);
+      return;
+    }
+
+    let active = true;
+    setIsLoading(true);
+
+    Promise.all([
+      supabase.from('books').select('*').order('created_at', { ascending: true }),
+      supabase.from('achievements').select('*'),
+      supabase.from('user_achievements').select('achievement_id, unlocked_at')
+    ]).then(([booksRes, catalogRes, userAchRes]) => {
+      if (!active) return;
+
+      if (booksRes.error) {
+        console.error('[Libris] Erro ao carregar livros do Supabase:', booksRes.error);
+      } else {
+        setBooks(booksRes.data || []);
+      }
+
+      if (!catalogRes.error && catalogRes.data) {
+        setAchievementsCatalog(catalogRes.data);
+      }
+
+      if (!userAchRes.error && userAchRes.data) {
+        setUnlockedAchievementIds(new Set(userAchRes.data.map((r) => r.achievement_id)));
+      }
+
+      setIsLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
 
   /**
-   * Adiciona um novo livro ao banco de dados e sincroniza o estado.
-   * 
-   * @param {Object} dadosLivro - Dados brutos vindos do formulário
-   * @returns {Promise<{ success: boolean, book?: Object, errors?: string[] }>}
+   * Adiciona um novo livro ao Supabase e sincroniza o estado.
    */
   const adicionarLivro = useCallback(async (dadosLivro) => {
-    try {
+    if (!user?.id) {
+      return { success: false, errors: ['Usuário não autenticado.'] };
+    }
+
+    const novoLivro = criarLivro(dadosLivro);
+    const { valido, erros } = validarLivro(novoLivro);
+
+    if (!valido) {
+      return { success: false, errors: erros };
+    }
+
+    const payload = sanitizeBookPayload(novoLivro, user.id);
+    const { data, error } = await supabase
+      .from('books')
+      .insert(payload)
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Erro ao adicionar livro:', error);
+      return { success: false, errors: [error.message] };
+    }
+
+    setBooks((prevBooks) => [...prevBooks, data]);
+    return { success: true, book: data };
+  }, [user?.id]);
+
+  /**
+   * Adiciona múltiplos livros ao Supabase e sincroniza o estado.
+   */
+  const adicionarLivros = useCallback(async (listaDeLivros) => {
+    if (!user?.id) {
+      return { success: false, errors: ['Usuário não autenticado.'] };
+    }
+
+    const novosLivros = [];
+    const errosAcumulados = [];
+
+    listaDeLivros.forEach((dadosLivro, index) => {
       const novoLivro = criarLivro(dadosLivro);
       const { valido, erros } = validarLivro(novoLivro);
 
       if (!valido) {
-        return { success: false, errors: erros };
+        errosAcumulados.push(
+          `Item ${index + 1} (${dadosLivro.titulo || 'Sem título'}): ${erros.join(', ')}`
+        );
+      } else {
+        novosLivros.push(sanitizeBookPayload(novoLivro, user.id));
       }
+    });
 
-      const response = await fetch(`${API_URL}/books`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(novoLivro)
-      });
-
-      if (!response.ok) {
-        const errData = await response.json();
-        return { success: false, errors: [errData.message || 'Erro ao salvar livro no MongoDB.'] };
-      }
-
-      const savedBook = await response.json();
-      setBooks((prevBooks) => [...prevBooks, savedBook]);
-      return { success: true, book: savedBook };
-    } catch (err) {
-      console.error("Erro ao adicionar livro:", err);
-      return { success: false, errors: [err.message] };
+    if (errosAcumulados.length > 0) {
+      return { success: false, errors: errosAcumulados };
     }
-  }, []);
+
+    const { data, error } = await supabase
+      .from('books')
+      .insert(novosLivros)
+      .select();
+
+    if (error) {
+      console.error('Erro ao adicionar livros em lote:', error);
+      return { success: false, errors: [error.message] };
+    }
+
+    setBooks((prevBooks) => [...prevBooks, ...(data || [])]);
+    return { success: true, books: data || [] };
+  }, [user?.id]);
 
   /**
-   * Adiciona múltiplos livros ao banco de dados e sincroniza o estado.
-   * 
-   * @param {Array<Object>} listaDeLivros - Lista de dados brutos de livros
-   * @returns {Promise<{ success: boolean, books?: Array<Object>, errors?: string[] }>}
-   */
-  const adicionarLivros = useCallback(async (listaDeLivros) => {
-    try {
-      const novosLivros = [];
-      const errosAcumulados = [];
-
-      listaDeLivros.forEach((dadosLivro, index) => {
-        const novoLivro = criarLivro(dadosLivro);
-        const { valido, erros } = validarLivro(novoLivro);
-
-        if (!valido) {
-          errosAcumulados.push(`Item ${index + 1} (${dadosLivro.titulo || 'Sem título'}): ${erros.join(', ')}`);
-        } else {
-          novosLivros.push(novoLivro);
-        }
-      });
-
-      if (errosAcumulados.length > 0) {
-        return { success: false, errors: errosAcumulados };
-      }
-
-      const response = await fetch(`${API_URL}/books`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(novosLivros)
-      });
-
-      if (!response.ok) {
-        const errData = await response.json();
-        return { success: false, errors: [errData.message || 'Erro ao salvar lote no MongoDB.'] };
-      }
-
-      const savedBooks = await response.json();
-      setBooks((prevBooks) => [...prevBooks, ...savedBooks]);
-      return { success: true, books: savedBooks };
-    } catch (err) {
-      console.error("Erro ao adicionar livros em lote:", err);
-      return { success: false, errors: [err.message] };
-    }
-  }, []);
-
-  /**
-   * Importa a lista completa de livros no banco de dados, limpando dados antigos (restauração de backup).
-   * 
-   * @param {Array<Object>} novaLista - Lista completa de livros a importar
+   * Importa a lista completa de livros no Supabase, substituindo os livros do usuário atual (restauração de backup).
    */
   const importarLivros = useCallback(async (novaLista) => {
+    if (!user?.id || !Array.isArray(novaLista)) return;
+
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_URL}/books/import`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(novaLista)
-      });
 
-      if (!response.ok) {
-        let message = `Erro ${response.status}: ${response.statusText}`;
-        try {
-          const errData = await response.json();
-          message = errData.message || message;
-        } catch (e) {
-          try {
-            const text = await response.text();
-            if (text && !text.includes('<!DOCTYPE') && !text.includes('<html')) {
-              message = text;
-            }
-          } catch (eText) {
-            console.error("Falha ao ler corpo do erro como texto:", eText);
-          }
-        }
-        alert('Erro ao importar backup no servidor: ' + message);
+      const { error: deleteError } = await supabase
+        .from('books')
+        .delete()
+        .eq('user_id', user.id);
+
+      if (deleteError) {
+        throw deleteError;
+      }
+
+      if (novaLista.length === 0) {
+        setBooks([]);
         setIsLoading(false);
         return;
       }
 
-      const imported = await response.json();
-      setBooks(imported);
+      const payload = novaLista.map((item) => sanitizeBookPayload(item, user.id));
+      const { data, error: insertError } = await supabase
+        .from('books')
+        .insert(payload)
+        .select();
+
+      if (insertError) {
+        throw insertError;
+      }
+
+      setBooks(data || []);
       setIsLoading(false);
     } catch (err) {
-      console.error("Erro ao importar backup:", err);
-      alert("Erro de conexão ao enviar backup para o servidor: " + err.message);
+      console.error('Erro ao importar backup:', err);
+      alert('Erro ao importar backup no Supabase: ' + err.message);
       setIsLoading(false);
     }
-  }, []);
+  }, [user?.id]);
 
   /**
-   * Atualiza as informações de um livro existente no banco de dados.
-   * 
-   * @param {number} id - ID numérico do livro a ser atualizado
-   * @param {Object} novosDados - Dados a serem atualizados
-   * @returns {Promise<{ success: boolean, book?: Object, errors?: string[] }>}
+   * Atualiza as informações de um livro existente no Supabase.
    */
   const atualizarLivro = useCallback(async (id, novosDados) => {
-    try {
-      const response = await fetch(`${API_URL}/books/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(novosDados)
-      });
-
-      if (!response.ok) {
-        const errData = await response.json();
-        return { success: false, errors: [errData.message || 'Erro ao atualizar livro no MongoDB.'] };
-      }
-
-      const updatedBook = await response.json();
-      setBooks((prevBooks) => {
-        const index = prevBooks.findIndex((b) => b.id === id);
-        if (index === -1) return prevBooks;
-        const novosLivros = [...prevBooks];
-        novosLivros[index] = updatedBook;
-        return novosLivros;
-      });
-
-      return { success: true, book: updatedBook };
-    } catch (err) {
-      console.error("Erro ao atualizar livro:", err);
-      return { success: false, errors: [err.message] };
+    if (!user?.id) {
+      return { success: false, errors: ['Usuário não autenticado.'] };
     }
-  }, []);
+
+    const payload = {
+      ...sanitizeBookPayload(novosDados, user.id),
+      updated_at: new Date().toISOString()
+    };
+    delete payload.user_id;
+
+    const { data, error } = await supabase
+      .from('books')
+      .update(payload)
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Erro ao atualizar livro:', error);
+      return { success: false, errors: [error.message] };
+    }
+
+    setBooks((prevBooks) => {
+      const index = prevBooks.findIndex((b) => b.id === id);
+      if (index === -1) return prevBooks;
+      const novosLivros = [...prevBooks];
+      novosLivros[index] = data;
+      return novosLivros;
+    });
+
+    return { success: true, book: data };
+  }, [user?.id]);
 
   /**
-   * Remove um livro da lista por ID de negócio numérico.
-   * 
-   * @param {number} id - ID do livro a ser removido
+   * Remove um livro da lista por ID.
    */
   const removerLivro = useCallback(async (id) => {
-    try {
-      const response = await fetch(`${API_URL}/books/${id}`, {
-        method: 'DELETE'
-      });
+    const { error } = await supabase
+      .from('books')
+      .delete()
+      .eq('id', id);
 
-      if (!response.ok) {
-        const errData = await response.json();
-        console.error("Erro ao deletar livro do servidor:", errData.message);
-        return;
-      }
-
-      setBooks((prevBooks) => prevBooks.filter((b) => b.id !== id));
-    } catch (err) {
-      console.error("Erro ao remover livro:", err);
+    if (error) {
+      console.error('Erro ao remover livro do Supabase:', error);
+      return;
     }
+
+    setBooks((prevBooks) => prevBooks.filter((b) => b.id !== id));
   }, []);
 
   /**
-   * Busca um livro pelo ID de negócio numérico.
-   * 
-   * @param {number} id - ID numérico do livro
-   * @returns {Object|undefined} O livro encontrado
+   * Busca um livro pelo ID.
    */
-  const buscarLivroPorId = useCallback((id) => {
-    return books.find((b) => b.id === id);
-  }, [books]);
+  const buscarLivroPorId = useCallback(
+    (id) => books.find((b) => b.id === id),
+    [books]
+  );
 
-  /**
-   * Métricas calculadas em tempo real a partir da estante local sincronizada.
-   */
-  const metrics = useMemo(() => calculateMetrics(books), [books]);
+  const rawMetrics = useMemo(() => calculateMetrics(books), [books]);
+
+  // Sincroniza novas conquistas desbloqueadas no Supabase (individual por usuário)
+  useEffect(() => {
+    if (!user?.id || isLoading || !rawMetrics?.conquistas) return;
+
+    const newlyUnlocked = rawMetrics.conquistas.filter(
+      (c) => c.unlocked && !unlockedAchievementIds.has(c.id)
+    );
+
+    if (newlyUnlocked.length === 0) return;
+
+    const rows = newlyUnlocked.map((c) => ({
+      user_id: user.id,
+      achievement_id: c.id
+    }));
+
+    supabase
+      .from('user_achievements')
+      .upsert(rows, { onConflict: 'user_id,achievement_id', ignoreDuplicates: true })
+      .then(({ error }) => {
+        if (error) {
+          console.error('[Libris] Erro ao salvar conquistas no Supabase:', error);
+          return;
+        }
+        setUnlockedAchievementIds((prev) => {
+          const next = new Set(prev);
+          newlyUnlocked.forEach((c) => next.add(c.id));
+          return next;
+        });
+      });
+  }, [user?.id, isLoading, rawMetrics, unlockedAchievementIds]);
+
+  // Mescla os dados do catálogo do banco (nome, descrição, imagem) e o status salvo do usuário
+  const metrics = useMemo(() => {
+    if (!rawMetrics?.conquistas) return rawMetrics;
+
+    const catalogById = new Map(achievementsCatalog.map((a) => [a.id, a]));
+    const conquistas = rawMetrics.conquistas.map((c) => {
+      const dbAch = catalogById.get(c.id);
+      const isUnlocked = c.unlocked || unlockedAchievementIds.has(c.id);
+      return {
+        ...c,
+        name: dbAch?.nome || c.name,
+        description: dbAch?.descricao || c.description,
+        badgeName: dbAch?.imagem || c.badgeName,
+        emoji: dbAch?.emoji || c.emoji,
+        target: dbAch?.meta || c.target,
+        unlocked: isUnlocked
+      };
+    });
+
+    return { ...rawMetrics, conquistas };
+  }, [rawMetrics, achievementsCatalog, unlockedAchievementIds]);
 
   return {
     books,

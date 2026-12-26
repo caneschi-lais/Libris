@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { LogOut, User } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo3.png';
 
 const THEMES = [
@@ -23,9 +25,16 @@ const THEMES = [
  * Exibe o logotipo, links principais de navegação e seletor de temas.
  */
 export default function Navbar() {
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('libris-theme') || 'librisDark';
   });
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -71,6 +80,15 @@ export default function Navbar() {
               📚 Minha Estante
             </NavLink>
           </li>
+          <li>
+            <NavLink
+              to="/conquistas"
+              className={({ isActive }) => `font-semibold text-xs md:text-sm px-4 py-2.5 rounded-xl transition-all ${isActive ? 'bg-primary text-white shadow-md' : 'text-base-content/60 hover:text-base-content hover:bg-base-300'
+                }`}
+            >
+              🏆 Conquistas
+            </NavLink>
+          </li>
         </ul>
 
         {/* Dropdown de Temas do DaisyUI */}
@@ -101,6 +119,24 @@ export default function Navbar() {
             ))}
           </ul>
         </div>
+
+        {/* Usuário logado e botão de Sair */}
+        {user && (
+          <div className="flex items-center gap-2 pl-2 border-l border-base-300">
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-base-content/80">
+              <User className="w-3.5 h-3.5 text-primary" />
+              {user.nome}
+            </span>
+            <button
+              onClick={handleLogout}
+              title="Sair da conta"
+              className="btn btn-ghost btn-xs sm:btn-sm rounded-xl gap-1.5 text-xs font-semibold text-error hover:bg-error/10"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Sair</span>
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );

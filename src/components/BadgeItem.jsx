@@ -7,8 +7,10 @@ export default function BadgeItem({ conquista }) {
   const [imgError, setImgError] = useState(false);
   const { name, description, unlocked, emoji, badgeName, current, target } = conquista;
 
-  // Resolve o caminho dinâmico da imagem na pasta de assets pelo compilador do Vite
-  const imageUrl = new URL(`../assets/badges/${badgeName}`, import.meta.url).href;
+  // Suporta tanto URL externa (ex: Supabase Storage) quanto arquivo local em src/assets/badges/
+  const imageUrl = badgeName?.startsWith('http')
+    ? badgeName
+    : new URL(`../assets/badges/${badgeName}`, import.meta.url).href;
 
   return (
     <div className="flex flex-col items-center text-center p-4 bg-base-300/20 border border-base-300/40 rounded-3xl transition-all duration-300 hover:border-primary/20 shadow-sm h-full justify-between">

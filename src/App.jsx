@@ -1,11 +1,16 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import { BooksProvider } from './context/BooksContext';
 import Sobre from './pages/Sobre';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 import EstantePage from './pages/EstantePage';
 import CadastroPage from './pages/CadastroPage';
 import DashboardPage from './pages/DashboardPage';
+import ConquistasPage from './pages/ConquistasPage';
 import Navbar from './components/Navbar';
+import PrivateRoute from './components/PrivateRoute';
 
 /**
  * Componente de Layout comum que renderiza o Navbar de navegação superior,
@@ -13,7 +18,7 @@ import Navbar from './components/Navbar';
  */
 function AppLayout() {
   const location = useLocation();
-  const isLandingPage = location.pathname === '/';
+  const hideNavbar = ['/', '/login', '/registrar'].includes(location.pathname);
 
   // Garante que o tema salvo seja aplicado mesmo ao carregar na landing page
   useEffect(() => {
@@ -23,16 +28,47 @@ function AppLayout() {
 
   return (
     <div className="min-h-screen bg-base-100 flex flex-col">
-      {/* Exibe a Navbar apenas nas rotas internas (não exibe na landing page '/') */}
-      {!isLandingPage && <Navbar />}
+      {/* Exibe a Navbar apenas nas rotas internas */}
+      {!hideNavbar && <Navbar />}
 
       {/* Main Container */}
       <main className="flex-1 p-6 max-w-7xl mx-auto w-full">
         <Routes>
           <Route path="/" element={<Sobre />} />
-          <Route path="/estante" element={<EstantePage />} />
-          <Route path="/cadastro" element={<CadastroPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/registrar" element={<RegisterPage />} />
+          <Route
+            path="/estante"
+            element={
+              <PrivateRoute>
+                <EstantePage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/cadastro"
+            element={
+              <PrivateRoute>
+                <CadastroPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <PrivateRoute>
+                <DashboardPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/conquistas"
+            element={
+              <PrivateRoute>
+                <ConquistasPage />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </main>
 
@@ -54,10 +90,12 @@ function AppLayout() {
  */
 export default function App() {
   return (
-    <BooksProvider>
-      <Router>
-        <AppLayout />
-      </Router>
-    </BooksProvider>
+    <AuthProvider>
+      <BooksProvider>
+        <Router>
+          <AppLayout />
+        </Router>
+      </BooksProvider>
+    </AuthProvider>
   );
 }

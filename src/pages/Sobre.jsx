@@ -1,10 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BarChart3, ToggleLeft, ShieldCheck, Heart } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo3.png';
 
 export default function Sobre() {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
   return (
     <div className="min-h-[80vh] flex flex-col justify-center max-w-5xl mx-auto py-12 px-6 space-y-16 animate-fadeIn">
@@ -31,13 +33,30 @@ export default function Sobre() {
             O Libris foi projetado como um refúgio analítico para os amantes da leitura. Longe do ruído das redes sociais, dos algoritmos de recomendação e da pressão por avaliações, este é o seu espaço privado para quantificar páginas, organizar volumes e visualizar o seu ritmo literário com total clareza e minimalismo. De livros físicos a mangás, gerencie sua jornada no seu próprio tempo.
           </p>
 
-          <div className="pt-2">
-            <button
-              onClick={() => navigate('/dashboard')}
-              className="btn btn-primary btn-md md:btn-lg shadow-xl text-white font-extrabold px-10 rounded-2xl hover:scale-105 transition-transform duration-200"
-            >
-              Entrar no Site
-            </button>
+          <div className="pt-2 flex flex-wrap gap-3">
+            {isAuthenticated ? (
+              <button
+                onClick={() => navigate('/dashboard')}
+                className="btn btn-primary btn-md md:btn-lg shadow-xl text-white font-extrabold px-10 rounded-2xl hover:scale-105 transition-transform duration-200"
+              >
+                Acessar Minha Estante
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={() => navigate('/login')}
+                  className="btn btn-primary btn-md md:btn-lg shadow-xl text-white font-extrabold px-8 rounded-2xl hover:scale-105 transition-transform duration-200"
+                >
+                  Entrar
+                </button>
+                <button
+                  onClick={() => navigate('/registrar')}
+                  className="btn btn-outline btn-md md:btn-lg font-bold px-8 rounded-2xl hover:scale-105 transition-transform duration-200"
+                >
+                  Criar Conta
+                </button>
+              </>
+            )}
           </div>
         </div>
 
