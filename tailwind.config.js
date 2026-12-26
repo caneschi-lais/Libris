@@ -40,24 +40,39 @@ export default {
           "error": "#ef4444",
         },
       },
+      {
+        caderno: {
+          "primary": "#2d6a4f",           // Verde caderno / quadro
+          "primary-content": "#ffffff",
+          "secondary": "#e76f51",         // Coral / marca-texto quente
+          "secondary-content": "#ffffff",
+          "accent": "#e9a825",            // Amarelo marca-texto
+          "accent-content": "#1b2432",
+          "neutral": "#1b2432",           // Tinta nanquim escura
+          "neutral-content": "#fdfaf2",
+          "base-100": "#fdfaf2",          // Papel creme de sketchbook
+          "base-200": "#ffffff",          // Folha branca para cards
+          "base-300": "#e6dec8",          // Linhas / divisórias de papel
+          "base-content": "#1b2432",      // Texto tinta escura
+          "info": "#2563eb",
+          "success": "#2a9d8f",
+          "warning": "#f4a261",
+          "error": "#e63946",
+          "--rounded-box": "1.25rem",
+          "--rounded-btn": "0.75rem",
+          "--rounded-badge": "9999px",
+          "--border-btn": "2px",
+        },
+      },
       "light",
       "dark",
-      "cupcake",
       "synthwave",
-      "retro",
-      "cyberpunk",
-      "valentine",
       "halloween",
       "forest",
-      "aqua",
-      "luxury",
       "dracula",
       "business",
       "night",
-      "coffee",
-      "winter",
-      "sunset",
-      "nord"
+      "sunset"
     ],
   },
 }

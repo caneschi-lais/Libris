@@ -34,15 +34,21 @@ export const FORMATOS = ['Físico', 'Digital'];
 export function criarLivro(dados = {}) {
   const possui = !!dados.possui_o_livro;
   const eColecao = !!dados.e_colecao;
+  const totalPaginas = Math.max(1, Number(dados.total_paginas) || 0);
+  const statusLeitura = STATUS_LEITURA.includes(dados.status_leitura) ? dados.status_leitura : 'Não Lido';
+  const paginaAtual =
+    statusLeitura === 'Lido'
+      ? totalPaginas
+      : Math.max(0, Number(dados.pagina_atual) || 0);
 
   return {
     id: dados.id !== undefined && dados.id !== null ? Number(dados.id) : undefined,
     titulo: (dados.titulo || '').trim(),
     autor: (dados.autor || '').trim(),
     tipo_midia: TIPOS_MIDIA.includes(dados.tipo_midia) ? dados.tipo_midia : 'Livro',
-    total_paginas: Math.max(1, Number(dados.total_paginas) || 0),
-    status_leitura: STATUS_LEITURA.includes(dados.status_leitura) ? dados.status_leitura : 'Não Lido',
-    pagina_atual: Math.max(0, Number(dados.pagina_atual) || 0),
+    total_paginas: totalPaginas,
+    status_leitura: statusLeitura,
+    pagina_atual: paginaAtual,
     data_inicio: dados.data_inicio || null,
     data_termino: dados.data_termino || null,
     possui_o_livro: possui,
@@ -89,15 +95,6 @@ export function validarLivro(livro) {
 
   if (livro.pagina_atual > livro.total_paginas) {
     erros.push('A página atual não pode ser maior que o total de páginas.');
-  }
-
-  if (livro.status_leitura === 'Lido' && livro.pagina_atual < livro.total_paginas) {
-    // Se está lido, força o progresso para o total para consistência de dados
-    livro.pagina_atual = livro.total_paginas;
-  }
-
-  if (livro.status_leitura === 'Lendo' && livro.pagina_atual === livro.total_paginas) {
-    // Se atingiu o final, o status idealmente seria Lido (mas mantemos flexibilidade ou avisamos)
   }
 
   if (livro.possui_o_livro && !livro.formato) {

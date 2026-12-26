@@ -25,7 +25,8 @@ export function calculateMetrics(books) {
 
   const parseDate = (dStr) => {
     if (!dStr) return null;
-    const d = new Date(dStr);
+    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(dStr) ? `${dStr}T00:00:00` : dStr;
+    const d = new Date(normalized);
     return isNaN(d.getTime()) ? null : d;
   };
 
@@ -186,7 +187,7 @@ export function calculateMetrics(books) {
       name: 'Iniciando a Jornada',
       description: 'Concluiu sua primeira leitura no sistema.',
       unlocked: badgeJornada,
-      badgeName: 'jornada.png',
+      badgeName: 'jornada.webp',
       current: livrosLidos,
       target: 1
     },
@@ -195,7 +196,7 @@ export function calculateMetrics(books) {
       name: 'Devorador de Gigantes',
       description: 'Concluiu um livro ou mídia com mais de 500 páginas/minutos.',
       unlocked: badgeGigante,
-      badgeName: 'gigante.png',
+      badgeName: 'gigante.webp',
       current: books.filter(b => b.status_leitura === 'Lido').reduce((max, b) => Math.max(max, b.total_paginas), 0),
       target: 500
     },
@@ -204,7 +205,7 @@ export function calculateMetrics(books) {
       name: 'Veloz e Furioso',
       description: 'Começou e terminou uma obra inteira no mesmo dia.',
       unlocked: badgeVeloz,
-      badgeName: 'veloz.png',
+      badgeName: 'veloz.webp',
       current: badgeVeloz ? 1 : 0,
       target: 1
     },
@@ -213,7 +214,7 @@ export function calculateMetrics(books) {
       name: 'Leitor Eclético',
       description: 'Concluiu pelo menos uma obra de cada tipo de mídia (Livro, HQ, Mangá e Audiobook).',
       unlocked: badgeEcletico,
-      badgeName: 'ecletico.png',
+      badgeName: 'ecletico.webp',
       current: midiasLidas.size,
       target: 4
     },
@@ -222,7 +223,7 @@ export function calculateMetrics(books) {
       name: 'Maratonista Literário',
       description: 'Concluiu 3 ou mais livros em um único mês.',
       unlocked: badgeMaratonista,
-      badgeName: 'maratonista.png',
+      badgeName: 'maratonista.webp',
       current: maxConclusoesNoMes,
       target: 3
     },
@@ -231,7 +232,7 @@ export function calculateMetrics(books) {
       name: 'Colecionador Sênior',
       description: 'Adicionou 10 ou mais livros à sua coleção pessoal.',
       unlocked: badgeColecionador,
-      badgeName: 'colecionador.png',
+      badgeName: 'colecionador.webp',
       current: livrosPossuidos,
       target: 10
     },
@@ -240,7 +241,7 @@ export function calculateMetrics(books) {
       name: 'Mestre das Sagas',
       description: 'Demonstrou compromisso ao concluir pelo menos 3 volumes de uma mesma coleção.',
       unlocked: badgeSagas,
-      badgeName: 'sagas.png',
+      badgeName: 'sagas.webp',
       current: maxVolumesColecao,
       target: 3
     },
@@ -249,7 +250,7 @@ export function calculateMetrics(books) {
       name: 'Ouvinte por Excelência',
       description: 'Devorou histórias através dos fones de ouvido, concluindo 5 audiobooks.',
       unlocked: badgeOuvinte,
-      badgeName: 'ouvinte.png',
+      badgeName: 'ouvinte.webp',
       current: audiobooksLidosCount,
       target: 5
     },
@@ -258,7 +259,7 @@ export function calculateMetrics(books) {
       name: 'Bibliotecário do Futuro',
       description: 'Sua estante digital está expandindo! Possui mais de 15 livros no formato digital.',
       unlocked: badgeDigital,
-      badgeName: 'digital.png',
+      badgeName: 'digital.webp',
       current: digitalPossuidosCount,
       target: 15
     },
@@ -267,7 +268,7 @@ export function calculateMetrics(books) {
       name: 'Fã de Carteirinha',
       description: 'Se aprofundou na escrita de um autor específico, lendo 3 ou mais obras dele.',
       unlocked: badgeFa,
-      badgeName: 'fa.png',
+      badgeName: 'fa.webp',
       current: maxObrasAutor,
       target: 3
     },
@@ -276,7 +277,7 @@ export function calculateMetrics(books) {
       name: 'Escalador de Montanhas',
       description: 'Alcançou a impressionante marca histórica de 5.000 páginas/minutos lidas no sistema.',
       unlocked: badgeMontanha,
-      badgeName: 'montanha.png',
+      badgeName: 'montanha.webp',
       current: totalPaginasLidas,
       target: 5000
     },
@@ -285,7 +286,7 @@ export function calculateMetrics(books) {
       name: 'Sonhador Planejado',
       description: 'Alimenta sua lista de desejos constantemente, mapeando o que quer ler no futuro.',
       unlocked: badgeDesejos,
-      badgeName: 'desejos.png',
+      badgeName: 'desejos.webp',
       current: desejosCount,
       target: 10
     },
@@ -294,7 +295,7 @@ export function calculateMetrics(books) {
       name: 'Colecionador Físico',
       description: 'Prefere o cheiro do papel! Possui 15 ou mais livros no formato físico.',
       unlocked: badgeFisico,
-      badgeName: 'fisico.png',
+      badgeName: 'fisico.webp',
       current: fisicoPossuidosCount,
       target: 15
     },
@@ -303,7 +304,7 @@ export function calculateMetrics(books) {
       name: 'Fanático por Quadrinhos',
       description: 'Concluiu 5 ou mais obras do tipo HQ ou Mangá.',
       unlocked: badgeQuadrinhos,
-      badgeName: 'quadrinhos.png',
+      badgeName: 'quadrinhos.webp',
       current: quadrinhosLidosCount,
       target: 5
     }

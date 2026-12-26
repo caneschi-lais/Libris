@@ -90,20 +90,20 @@ create policy "achievements_select_authenticated"
 
 -- Popula os 14 badges oficiais do Libris
 insert into public.achievements (id, nome, descricao, imagem, emoji, meta) values
-  ('jornada', 'Iniciando a Jornada', 'Concluiu sua primeira leitura no sistema.', 'jornada.png', '🌌', 1),
-  ('gigante', 'Devorador de Gigantes', 'Concluiu um livro ou mídia com mais de 500 páginas/minutos.', 'gigante.png', '👑', 500),
-  ('veloz', 'Veloz e Furioso', 'Começou e terminou uma obra inteira no mesmo dia.', 'veloz.png', '⚡', 1),
-  ('ecletico', 'Leitor Eclético', 'Concluiu pelo menos uma obra de cada tipo de mídia (Livro, HQ, Mangá e Audiobook).', 'ecletico.png', '🧭', 4),
-  ('maratonista', 'Maratonista Literário', 'Concluiu 3 ou mais livros em um único mês.', 'maratonista.png', '🏃', 3),
-  ('colecionador', 'Colecionador Sênior', 'Adicionou 10 ou mais livros à sua coleção pessoal.', 'colecionador.png', '💎', 10),
-  ('sagas', 'Mestre das Sagas', 'Demonstrou compromisso ao concluir pelo menos 3 volumes de uma mesma coleção.', 'sagas.png', '📚', 3),
-  ('ouvinte', 'Ouvinte por Excelência', 'Devorou histórias através dos fones de ouvido, concluindo 5 audiobooks.', 'ouvinte.png', '🎧', 5),
-  ('digital', 'Bibliotecário do Futuro', 'Sua estante digital está expandindo! Possui mais de 15 livros no formato digital.', 'digital.png', '💾', 15),
-  ('fa', 'Fã de Carteirinha', 'Se aprofundou na escrita de um autor específico, lendo 3 ou mais obras dele.', 'fa.png', '🎯', 3),
-  ('montanha', 'Escalador de Montanhas', 'Alcançou a impressionante marca histórica de 5.000 páginas/minutos lidas no sistema.', 'montanha.png', '⛰️', 5000),
-  ('desejos', 'Sonhador Planejado', 'Alimenta sua lista de desejos constantemente, mapeando o que quer ler no futuro.', 'desejos.png', '🛒', 10),
-  ('fisico', 'Colecionador Físico', 'Prefere o cheiro do papel! Possui 15 ou mais livros no formato físico.', 'fisico.png', '📕', 15),
-  ('quadrinhos', 'Fanático por Quadrinhos', 'Concluiu 5 ou mais obras do tipo HQ ou Mangá.', 'quadrinhos.png', '🎨', 5)
+  ('jornada', 'Iniciando a Jornada', 'Concluiu sua primeira leitura no sistema.', 'jornada.webp', '🌌', 1),
+  ('gigante', 'Devorador de Gigantes', 'Concluiu um livro ou mídia com mais de 500 páginas/minutos.', 'gigante.webp', '👑', 500),
+  ('veloz', 'Veloz e Furioso', 'Começou e terminou uma obra inteira no mesmo dia.', 'veloz.webp', '⚡', 1),
+  ('ecletico', 'Leitor Eclético', 'Concluiu pelo menos uma obra de cada tipo de mídia (Livro, HQ, Mangá e Audiobook).', 'ecletico.webp', '🧭', 4),
+  ('maratonista', 'Maratonista Literário', 'Concluiu 3 ou mais livros em um único mês.', 'maratonista.webp', '🏃', 3),
+  ('colecionador', 'Colecionador Sênior', 'Adicionou 10 ou mais livros à sua coleção pessoal.', 'colecionador.webp', '💎', 10),
+  ('sagas', 'Mestre das Sagas', 'Demonstrou compromisso ao concluir pelo menos 3 volumes de uma mesma coleção.', 'sagas.webp', '📚', 3),
+  ('ouvinte', 'Ouvinte por Excelência', 'Devorou histórias através dos fones de ouvido, concluindo 5 audiobooks.', 'ouvinte.webp', '🎧', 5),
+  ('digital', 'Bibliotecário do Futuro', 'Sua estante digital está expandindo! Possui mais de 15 livros no formato digital.', 'digital.webp', '💾', 15),
+  ('fa', 'Fã de Carteirinha', 'Se aprofundou na escrita de um autor específico, lendo 3 ou mais obras dele.', 'fa.webp', '🎯', 3),
+  ('montanha', 'Escalador de Montanhas', 'Alcançou a impressionante marca histórica de 5.000 páginas/minutos lidas no sistema.', 'montanha.webp', '⛰️', 5000),
+  ('desejos', 'Sonhador Planejado', 'Alimenta sua lista de desejos constantemente, mapeando o que quer ler no futuro.', 'desejos.webp', '🛒', 10),
+  ('fisico', 'Colecionador Físico', 'Prefere o cheiro do papel! Possui 15 ou mais livros no formato físico.', 'fisico.webp', '📕', 15),
+  ('quadrinhos', 'Fanático por Quadrinhos', 'Concluiu 5 ou mais obras do tipo HQ ou Mangá.', 'quadrinhos.webp', '🎨', 5)
 on conflict (id) do update set
   nome = excluded.nome,
   descricao = excluded.descricao,

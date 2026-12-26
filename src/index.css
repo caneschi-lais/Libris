@@ -30,3 +30,99 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* ============================================================
+   TEMA PERSONALIZADO: CADERNO (Estilo Sketchbook / Papel Pontilhado)
+   ============================================================ */
+[data-theme="caderno"] body,
+[data-theme="caderno"] .bg-base-100 {
+  background-color: #fdfaf2;
+  background-image: radial-gradient(#d8cfbe 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+
+[data-theme="caderno"] header.navbar {
+  background-color: rgba(253, 250, 242, 0.96);
+  border-bottom: 2px dashed #c8bea6;
+  box-shadow: none;
+}
+
+[data-theme="caderno"] footer.footer {
+  background-color: #f7f1e1;
+  border-top: 2px dashed #c8bea6;
+}
+
+[data-theme="caderno"] .card,
+[data-theme="caderno"] .stats,
+[data-theme="caderno"] .modal-box,
+[data-theme="caderno"] .dropdown-content {
+  background-color: #ffffff;
+  border: 2px solid #1b2432;
+  box-shadow: 4px 4px 0px #1b2432;
+}
+
+[data-theme="caderno"] .input,
+[data-theme="caderno"] .select {
+  background-color: #ffffff;
+  border: 2px solid #1b2432;
+  box-shadow: 2px 2px 0px #1b2432;
+}
+
+[data-theme="caderno"] .input:focus,
+[data-theme="caderno"] .select:focus,
+[data-theme="caderno"] .input:focus-within {
+  outline: none;
+  border-color: #2d6a4f;
+  box-shadow: 3px 3px 0px #2d6a4f;
+}
+
+[data-theme="caderno"] .btn-primary,
+[data-theme="caderno"] .btn-secondary,
+[data-theme="caderno"] .btn-success,
+[data-theme="caderno"] .btn-error,
+[data-theme="caderno"] .btn-outline {
+  border: 2px solid #1b2432;
+  box-shadow: 3px 3px 0px #1b2432;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+[data-theme="caderno"] .btn-primary:hover,
+[data-theme="caderno"] .btn-secondary:hover,
+[data-theme="caderno"] .btn-success:hover,
+[data-theme="caderno"] .btn-error:hover,
+[data-theme="caderno"] .btn-outline:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1b2432;
+}
+
+[data-theme="caderno"] .btn-primary:active,
+[data-theme="caderno"] .btn-secondary:active,
+[data-theme="caderno"] .btn-success:active,
+[data-theme="caderno"] .btn-error:active,
+[data-theme="caderno"] .btn-outline:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1b2432;
+}
+
+[data-theme="caderno"] .badge {
+  border: 1.5px solid #1b2432;
+}
+
+[data-theme="caderno"] .progress {
+  border: 1.5px solid #1b2432;
+  background-color: #f3ecda;
+}
+
+[data-theme="caderno"] .text-gray-400,
+[data-theme="caderno"] .text-gray-500 {
+  color: #525d6d;
+}
+
+[data-theme="caderno"] .table thead {
+  background-color: #f7f1e1;
+  border-bottom: 2px solid #1b2432;
+}
+
+[data-theme="caderno"] .table tbody tr {
+  border-color: #e6dec8;
+}

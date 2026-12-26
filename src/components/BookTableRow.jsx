@@ -1,33 +1,14 @@
 import React from 'react';
 import {
-  BookOpenIcon as BookOpen,
-  RectangleStackIcon as Layers,
-  MusicalNoteIcon as Headphones,
-  GlobeAltIcon as Compass,
-  BookmarkIcon as Book,
   PencilSquareIcon as Edit3,
   TrashIcon as Trash2
 } from '@heroicons/react/24/outline';
+import { getMediaIcon } from '../utils/mediaIcons';
 
 /**
  * Subcomponente representando uma única linha de dados do livro na tabela da estante.
  */
 export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage }) {
-  // Helper para ícones de mídia
-  const getMediaIcon = (media) => {
-    switch (media) {
-      case 'Livro':
-        return <BookOpen className="h-4 w-4 text-primary" />;
-      case 'HQ':
-        return <Layers className="h-4 w-4 text-secondary" />;
-      case 'Audiobook':
-        return <Headphones className="h-4 w-4 text-accent" />;
-      case 'Mangá':
-        return <Compass className="h-4 w-4 text-warning" />;
-      default:
-        return <Book className="h-4 w-4 text-primary" />;
-    }
-  };
 
   // Helper para percentual de progresso
   const getProgressoPercent = (l) => {
@@ -169,7 +150,7 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
 
           {/* Excluir */}
           <button
-            onClick={() => onDelete(livro.id)}
+            onClick={() => onDelete(livro)}
             className="btn btn-ghost btn-circle btn-xs md:btn-sm text-error hover:bg-error/15"
             title="Remover livro"
           >

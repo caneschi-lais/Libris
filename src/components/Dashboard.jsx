@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   CalendarIcon as Calendar,
   BookOpenIcon as BookOpen,
-  TrophyIcon as Trophy
+  TrophyIcon as Trophy,
+  ArrowRightIcon
 } from '@heroicons/react/24/outline';
 import { useBooksContext } from '../context/BooksContext';
-import BadgeItem from './BadgeItem';
 import DashboardStats from './DashboardStats';
 import DashboardPace from './DashboardPace';
 import DashboardCharts from './DashboardCharts';
@@ -217,20 +218,42 @@ export default function Dashboard({ books }) {
 
           <DashboardPace ritmo={ritmo} />
 
-          {/* Seção Nova: Conquistas & Medalhas */}
-          <div className="space-y-4 pt-6 border-t border-base-300">
-            <div className="flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-warning animate-bounce" style={{ animationDuration: '3s' }} />
-              <h3 className="text-lg font-bold text-base-content">Conquistas & Medalhas</h3>
-            </div>
-            <div className="card bg-base-200 border border-base-300 p-6 shadow-xl rounded-3xl">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-                {conquistas?.map((conquista) => (
-                  <BadgeItem key={conquista.id} conquista={conquista} />
-                ))}
+          {/* Resumo compacto de Conquistas com link para a aba dedicada */}
+          {conquistas && conquistas.length > 0 && (() => {
+            const totalConquistas = conquistas.length;
+            const desbloqueadas = conquistas.filter((c) => c.unlocked).length;
+            const percentual = Math.round((desbloqueadas / totalConquistas) * 100);
+            return (
+              <div className="pt-6 border-t border-base-300">
+                <div className="card bg-base-200 border border-base-300 p-6 shadow-xl rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-warning/15 rounded-2xl text-warning shrink-0">
+                      <Trophy className="h-7 w-7" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-bold text-base-content">Conquistas & Medalhas</h3>
+                      <p className="text-xs text-base-content/60">
+                        Você desbloqueou <strong className="text-base-content">{desbloqueadas}</strong> de{' '}
+                        <strong className="text-base-content">{totalConquistas}</strong> conquistas ({percentual}%).
+                      </p>
+                      <progress
+                        className="progress progress-warning w-full max-w-xs h-2 mt-2"
+                        value={desbloqueadas}
+                        max={totalConquistas}
+                      ></progress>
+                    </div>
+                  </div>
+                  <Link
+                    to="/conquistas"
+                    className="btn btn-primary btn-sm md:btn-md rounded-2xl text-white font-bold gap-2 shrink-0"
+                  >
+                    Ver Todas as Conquistas
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })()}
         </>
       )}
 

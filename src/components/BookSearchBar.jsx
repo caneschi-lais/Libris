@@ -7,7 +7,7 @@ import {
   XMarkIcon as X
 } from '@heroicons/react/24/outline';
 import { searchBooksWithFallback, searchOpenLibrary } from '../services/bookSearch';
-import capaPadrao from '../assets/capa-padrao.jpeg';
+import capaPadrao from '../assets/capa-padrao.webp';
 
 /**
  * Barra de busca de livros via Google Books API (principal) com fallback para Open Library API.

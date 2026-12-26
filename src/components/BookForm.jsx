@@ -11,7 +11,7 @@ import {
 import MediaProgressFields from './MediaProgressFields';
 import CollectionFields from './CollectionFields';
 import BookSearchBar from './BookSearchBar';
-import capaPadrao from '../assets/capa-padrao.jpeg';
+import capaPadrao from '../assets/capa-padrao.webp';
 
 /**
  * Componente de Formulário para Cadastrar ou Editar um livro no Libris.

@@ -181,3 +181,34 @@ export async function searchBooksWithFallback(query) {
     };
   }
 }
+
+/**
+ * Busca a melhor URL de capa para um livro existente (usado no enriquecimento em lote).
+ * Tenta Google Books primeiro e recorre à Open Library se não encontrar capa.
+ *
+ * @param {string} titulo
+ * @param {string} autor
+ * @returns {Promise<string | null>}
+ */
+export async function findBestCoverForBook(titulo, autor) {
+  const query = [titulo, autor].filter(Boolean).join(' ').trim();
+  if (!query) return null;
+
+  try {
+    const gbResults = await searchGoogleBooks(query);
+    const gbWithCover = gbResults.find((r) => r.capa_url);
+    if (gbWithCover) return gbWithCover.capa_url;
+  } catch {
+    // Segue silenciosamente para a Open Library
+  }
+
+  try {
+    const olResults = await searchOpenLibrary(query);
+    const olWithCover = olResults.find((r) => r.capa_url);
+    if (olWithCover) return olWithCover.capa_url;
+  } catch {
+    // Sem capa disponível nas APIs
+  }
+
+  return null;
+}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useDeferredValue } from 'react';
 import { InboxIcon as Inbox } from '@heroicons/react/24/outline';
 import BookTableFilters from './BookTableFilters';
 import BookTableRow from './BookTableRow';
@@ -19,6 +19,7 @@ const VIEW_MODE_STORAGE_KEY = 'libris-estante-view';
 export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) {
   // Estados de busca e filtros avançados
   const [buscaTextual, setBuscaTextual] = useState('');
+  const deferredBusca = useDeferredValue(buscaTextual);
   const [filtroMidia, setFiltroMidia] = useState('todos'); // 'todos' | 'Livro' | 'HQ' | 'Mangá' | 'Audiobook'
   const [filtroStatus, setFiltroStatus] = useState('todos'); // 'todos' | 'Lido' | 'Lendo' | 'Não Lido'
   const [filtroPosse, setFiltroPosse] = useState('todos'); // 'todos' | 'tenho' | 'quero'
@@ -38,7 +39,7 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
   const filteredBooks = useMemo(() => {
     return books.filter((livro) => {
       // Filtro de Busca Textual (Título, Autor ou Coleção)
-      const query = buscaTextual.toLowerCase().trim();
+      const query = deferredBusca.toLowerCase().trim();
       const bateBusca = !query ||
         livro.titulo.toLowerCase().includes(query) ||
         livro.autor.toLowerCase().includes(query) ||
@@ -64,7 +65,7 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
 
       return true;
     });
-  }, [books, buscaTextual, filtroMidia, filtroStatus, filtroPosse]);
+  }, [books, deferredBusca, filtroMidia, filtroStatus, filtroPosse]);
 
   // 2. Ordenação reativa
   const sortedBooks = useMemo(() => {

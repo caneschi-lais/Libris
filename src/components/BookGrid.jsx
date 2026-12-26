@@ -1,29 +1,10 @@
 import React from 'react';
 import {
-  BookOpenIcon as BookOpen,
-  RectangleStackIcon as Layers,
-  MusicalNoteIcon as Headphones,
-  GlobeAltIcon as Compass,
-  BookmarkIcon as Book,
   PencilSquareIcon as Edit3,
   TrashIcon as Trash2
 } from '@heroicons/react/24/outline';
-import capaPadrao from '../assets/capa-padrao.jpeg';
-
-function getMediaIcon(media) {
-  switch (media) {
-    case 'Livro':
-      return <BookOpen className="h-3.5 w-3.5 text-primary" />;
-    case 'HQ':
-      return <Layers className="h-3.5 w-3.5 text-secondary" />;
-    case 'Audiobook':
-      return <Headphones className="h-3.5 w-3.5 text-accent" />;
-    case 'Mangá':
-      return <Compass className="h-3.5 w-3.5 text-warning" />;
-    default:
-      return <Book className="h-3.5 w-3.5 text-primary" />;
-  }
-}
+import { getMediaIcon } from '../utils/mediaIcons';
+import capaPadrao from '../assets/capa-padrao.webp';
 
 /**
  * Visualização em Grade com Capas da Estante do Libris.
@@ -107,7 +88,7 @@ export default function BookGrid({ books, onEdit, onDelete, onIncrementPage }) {
 
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-base-content/75 bg-base-200 px-2 py-0.5 rounded-lg">
-                    {getMediaIcon(livro.tipo_midia)}
+                    {getMediaIcon(livro.tipo_midia, 'h-3.5 w-3.5')}
                     {livro.tipo_midia}
                   </span>
                   {livro.e_colecao && livro.nome_colecao && (
@@ -180,7 +161,7 @@ export default function BookGrid({ books, onEdit, onDelete, onIncrementPage }) {
                       <Edit3 className="h-3.5 w-3.5" />
                     </button>
                     <button
-                      onClick={() => onDelete(livro.id)}
+                      onClick={() => onDelete(livro)}
                       className="btn btn-ghost btn-circle btn-xs text-error hover:bg-error/15"
                       title="Remover livro"
                     >

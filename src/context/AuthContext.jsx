@@ -99,6 +99,26 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  const resetPassword = useCallback(async (email) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email.trim().toLowerCase(),
+      { redirectTo: `${window.location.origin}/redefinir-senha` }
+    );
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return { success: true };
+  }, []);
+
+  const updatePassword = useCallback(async (novaSenha) => {
+    const { error } = await supabase.auth.updateUser({ password: novaSenha });
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    return { success: true };
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -108,7 +128,9 @@ export function AuthProvider({ children }) {
         isAuthLoading,
         login,
         register,
-        logout
+        logout,
+        resetPassword,
+        updatePassword
       }}
     >
       {children}

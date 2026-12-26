@@ -7,11 +7,12 @@ import {
   UserPlusIcon as UserPlus
 } from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo3.png';
+import { useThemeLogo } from '../hooks/useThemeLogo';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
   const { register, isAuthenticated } = useAuth();
+  const logo = useThemeLogo();
 
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');

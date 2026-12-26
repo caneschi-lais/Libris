@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { criarLivro, validarLivro } from '../models/book';
 import { calculateMetrics } from '../utils/metrics';
 import { useAuth } from '../context/AuthContext';
@@ -37,6 +37,8 @@ function sanitizeBookPayload(item, userId) {
 export function useBooks() {
   const { user } = useAuth();
   const [books, setBooks] = useState([]);
+  const booksRef = useRef(books);
+  booksRef.current = books;
   const [achievementsCatalog, setAchievementsCatalog] = useState([]);
   const [unlockedAchievementIds, setUnlockedAchievementIds] = useState(() => new Set());
   const [isLoading, setIsLoading] = useState(true);
@@ -176,7 +178,7 @@ export function useBooks() {
       if (novaLista.length === 0) {
         setBooks([]);
         setIsLoading(false);
-        return;
+        return { success: true, count: 0 };
       }
 
       const payload = novaLista.map((item) => sanitizeBookPayload(item, user.id));
@@ -191,10 +193,11 @@ export function useBooks() {
 
       setBooks(data || []);
       setIsLoading(false);
+      return { success: true, count: (data || []).length };
     } catch (err) {
       console.error('Erro ao importar backup:', err);
-      alert('Erro ao importar backup no Supabase: ' + err.message);
       setIsLoading(false);
+      return { success: false, error: err.message };
     }
   }, [user?.id]);
 
@@ -206,7 +209,7 @@ export function useBooks() {
       return { success: false, errors: ['Usuário não autenticado.'] };
     }
 
-    const livroAtual = books.find((b) => b.id === id);
+    const livroAtual = booksRef.current.find((b) => b.id === id);
     const dadosMesclados = livroAtual ? { ...livroAtual, ...novosDados } : novosDados;
 
     const payload = {
@@ -236,7 +239,7 @@ export function useBooks() {
     });
 
     return { success: true, book: data };
-  }, [user?.id, books]);
+  }, [user?.id]);
 
   /**
    * Remove um livro da lista por ID.
@@ -249,10 +252,11 @@ export function useBooks() {
 
     if (error) {
       console.error('Erro ao remover livro do Supabase:', error);
-      return;
+      return { success: false, error: error.message };
     }
 
     setBooks((prevBooks) => prevBooks.filter((b) => b.id !== id));
+    return { success: true };
   }, []);
 
   /**

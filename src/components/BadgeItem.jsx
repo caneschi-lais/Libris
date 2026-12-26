@@ -40,10 +40,14 @@ export default function BadgeItem({ conquista }) {
   const [imgError, setImgError] = useState(false);
   const { id, name, description, unlocked, badgeName, current, target } = conquista;
 
-  // Suporta tanto URL externa (ex: Supabase Storage) quanto arquivo local em src/assets/badges/
-  const imageUrl = badgeName?.startsWith('http')
+  // Suporta tanto URL externa (ex: Supabase Storage) quanto arquivo local .webp em src/assets/badges/
+  const normalizedBadge = badgeName?.startsWith('http')
     ? badgeName
-    : new URL(`../assets/badges/${badgeName}`, import.meta.url).href;
+    : badgeName?.replace(/\.png$/i, '.webp');
+
+  const imageUrl = normalizedBadge?.startsWith('http')
+    ? normalizedBadge
+    : new URL(`../assets/badges/${normalizedBadge}`, import.meta.url).href;
 
   const FallbackIcon = BADGE_FALLBACK_ICONS[id] || TrophyIcon;
 

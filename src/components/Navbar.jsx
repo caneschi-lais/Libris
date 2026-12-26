@@ -11,32 +11,28 @@ import {
   SparklesIcon,
   EyeIcon,
   BoltIcon,
-  CpuChipIcon,
-  CakeIcon,
   FireIcon,
   GlobeAmericasIcon,
-  CloudIcon,
   SwatchIcon,
-  StarIcon,
-  BeakerIcon
+  BriefcaseIcon,
+  PencilSquareIcon
 } from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo3.png';
+import { getLogoForTheme } from '../hooks/useThemeLogo';
 
 const THEMES = [
   { id: 'librisDark', name: 'Libris Dark', Icon: SparklesIcon },
   { id: 'librisLight', name: 'Libris Light', Icon: SunIcon },
+  { id: 'caderno', name: 'Caderno', Icon: PencilSquareIcon },
   { id: 'light', name: 'Claro', Icon: SunIcon },
   { id: 'dark', name: 'Escuro', Icon: MoonIcon },
   { id: 'dracula', name: 'Dracula', Icon: MoonIcon },
-  { id: 'luxury', name: 'Luxo', Icon: StarIcon },
   { id: 'synthwave', name: 'Synthwave', Icon: BoltIcon },
-  { id: 'cyberpunk', name: 'Cyberpunk', Icon: CpuChipIcon },
-  { id: 'cupcake', name: 'Cupcake', Icon: CakeIcon },
-  { id: 'coffee', name: 'Café', Icon: BeakerIcon },
   { id: 'forest', name: 'Floresta', Icon: GlobeAmericasIcon },
   { id: 'sunset', name: 'Pôr do Sol', Icon: FireIcon },
-  { id: 'nord', name: 'Nord', Icon: CloudIcon }
+  { id: 'halloween', name: 'Halloween', Icon: FireIcon },
+  { id: 'business', name: 'Business', Icon: BriefcaseIcon },
+  { id: 'night', name: 'Night', Icon: MoonIcon }
 ];
 
 /**
@@ -47,7 +43,8 @@ export default function Navbar() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('libris-theme') || 'librisDark';
+    const saved = localStorage.getItem('libris-theme') || 'librisDark';
+    return THEMES.some((t) => t.id === saved) ? saved : 'librisDark';
   });
 
   const handleLogout = () => {
@@ -62,6 +59,7 @@ export default function Navbar() {
 
   const currentTheme = THEMES.find(t => t.id === theme) || THEMES[0];
   const CurrentThemeIcon = currentTheme.Icon || SwatchIcon;
+  const logo = getLogoForTheme(theme);
 
   return (
     <header className="navbar bg-base-200 border-b border-base-300 px-6 py-3 shadow-md sticky top-0 z-50 backdrop-blur-md bg-opacity-95 flex-col md:flex-row gap-4 md:gap-0">

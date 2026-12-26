@@ -7,11 +7,12 @@ import {
   HeartIcon as Heart
 } from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo3.png';
+import { useThemeLogo } from '../hooks/useThemeLogo';
 
 export default function Sobre() {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
+  const logo = useThemeLogo();
 
   return (
     <div className="min-h-[80vh] flex flex-col justify-center max-w-5xl mx-auto py-12 px-6 space-y-16 animate-fadeIn">
@@ -102,7 +103,7 @@ export default function Sobre() {
             <ShieldCheck className="h-5 w-5" />
           </div>
           <h3 className="text-sm font-bold text-base-content">Privacidade Absoluta</h3>
-          <p className="text-xs text-gray-400 leading-relaxed">Seus dados são salvos inteiramente no seu banco de dados MongoDB local.</p>
+          <p className="text-xs text-gray-400 leading-relaxed">Sua estante é privada e protegida por conta individual, mantendo seus livros e conquistas isolados com segurança.</p>
         </div>
       </div>
 
