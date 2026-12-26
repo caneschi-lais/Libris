@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Check, X, BookOpen, AlertCircle, Image as ImageIcon, Trash2 } from 'lucide-react';
+import {
+  PlusIcon as Plus,
+  CheckIcon as Check,
+  XMarkIcon as X,
+  BookOpenIcon as BookOpen,
+  ExclamationCircleIcon as AlertCircle,
+  PhotoIcon as ImageIcon,
+  TrashIcon as Trash2
+} from '@heroicons/react/24/outline';
 import MediaProgressFields from './MediaProgressFields';
 import CollectionFields from './CollectionFields';
 import BookSearchBar from './BookSearchBar';

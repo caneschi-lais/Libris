@@ -187,7 +187,6 @@ export function calculateMetrics(books) {
       description: 'Concluiu sua primeira leitura no sistema.',
       unlocked: badgeJornada,
       badgeName: 'jornada.png',
-      emoji: '🌌',
       current: livrosLidos,
       target: 1
     },
@@ -197,7 +196,6 @@ export function calculateMetrics(books) {
       description: 'Concluiu um livro ou mídia com mais de 500 páginas/minutos.',
       unlocked: badgeGigante,
       badgeName: 'gigante.png',
-      emoji: '👑',
       current: books.filter(b => b.status_leitura === 'Lido').reduce((max, b) => Math.max(max, b.total_paginas), 0),
       target: 500
     },
@@ -207,7 +205,6 @@ export function calculateMetrics(books) {
       description: 'Começou e terminou uma obra inteira no mesmo dia.',
       unlocked: badgeVeloz,
       badgeName: 'veloz.png',
-      emoji: '⚡',
       current: badgeVeloz ? 1 : 0,
       target: 1
     },
@@ -217,7 +214,6 @@ export function calculateMetrics(books) {
       description: 'Concluiu pelo menos uma obra de cada tipo de mídia (Livro, HQ, Mangá e Audiobook).',
       unlocked: badgeEcletico,
       badgeName: 'ecletico.png',
-      emoji: '🧭',
       current: midiasLidas.size,
       target: 4
     },
@@ -227,7 +223,6 @@ export function calculateMetrics(books) {
       description: 'Concluiu 3 ou mais livros em um único mês.',
       unlocked: badgeMaratonista,
       badgeName: 'maratonista.png',
-      emoji: '🏃',
       current: maxConclusoesNoMes,
       target: 3
     },
@@ -237,7 +232,6 @@ export function calculateMetrics(books) {
       description: 'Adicionou 10 ou mais livros à sua coleção pessoal.',
       unlocked: badgeColecionador,
       badgeName: 'colecionador.png',
-      emoji: '💎',
       current: livrosPossuidos,
       target: 10
     },
@@ -247,7 +241,6 @@ export function calculateMetrics(books) {
       description: 'Demonstrou compromisso ao concluir pelo menos 3 volumes de uma mesma coleção.',
       unlocked: badgeSagas,
       badgeName: 'sagas.png',
-      emoji: '📚',
       current: maxVolumesColecao,
       target: 3
     },
@@ -257,7 +250,6 @@ export function calculateMetrics(books) {
       description: 'Devorou histórias através dos fones de ouvido, concluindo 5 audiobooks.',
       unlocked: badgeOuvinte,
       badgeName: 'ouvinte.png',
-      emoji: '🎧',
       current: audiobooksLidosCount,
       target: 5
     },
@@ -267,7 +259,6 @@ export function calculateMetrics(books) {
       description: 'Sua estante digital está expandindo! Possui mais de 15 livros no formato digital.',
       unlocked: badgeDigital,
       badgeName: 'digital.png',
-      emoji: '💾',
       current: digitalPossuidosCount,
       target: 15
     },
@@ -277,7 +268,6 @@ export function calculateMetrics(books) {
       description: 'Se aprofundou na escrita de um autor específico, lendo 3 ou mais obras dele.',
       unlocked: badgeFa,
       badgeName: 'fa.png',
-      emoji: '🎯',
       current: maxObrasAutor,
       target: 3
     },
@@ -287,7 +277,6 @@ export function calculateMetrics(books) {
       description: 'Alcançou a impressionante marca histórica de 5.000 páginas/minutos lidas no sistema.',
       unlocked: badgeMontanha,
       badgeName: 'montanha.png',
-      emoji: '⛰️',
       current: totalPaginasLidas,
       target: 5000
     },
@@ -297,7 +286,6 @@ export function calculateMetrics(books) {
       description: 'Alimenta sua lista de desejos constantemente, mapeando o que quer ler no futuro.',
       unlocked: badgeDesejos,
       badgeName: 'desejos.png',
-      emoji: '🛒',
       current: desejosCount,
       target: 10
     },
@@ -307,7 +295,6 @@ export function calculateMetrics(books) {
       description: 'Prefere o cheiro do papel! Possui 15 ou mais livros no formato físico.',
       unlocked: badgeFisico,
       badgeName: 'fisico.png',
-      emoji: '📕',
       current: fisicoPossuidosCount,
       target: 15
     },
@@ -317,7 +304,6 @@ export function calculateMetrics(books) {
       description: 'Concluiu 5 ou mais obras do tipo HQ ou Mangá.',
       unlocked: badgeQuadrinhos,
       badgeName: 'quadrinhos.png',
-      emoji: '🎨',
       current: quadrinhosLidosCount,
       target: 5
     }

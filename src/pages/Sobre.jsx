@@ -1,6 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BarChart3, ToggleLeft, ShieldCheck, Heart } from 'lucide-react';
+import {
+  ChartBarIcon as BarChart3,
+  AdjustmentsHorizontalIcon as ToggleLeft,
+  ShieldCheckIcon as ShieldCheck,
+  HeartIcon as Heart
+} from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo3.png';
 

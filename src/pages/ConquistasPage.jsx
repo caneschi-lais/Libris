@@ -1,5 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { Trophy, Lock, CheckCircle2 } from 'lucide-react';
+import {
+  TrophyIcon as Trophy,
+  LockClosedIcon as Lock,
+  CheckCircleIcon as CheckCircle2
+} from '@heroicons/react/24/outline';
 import { useBooksContext } from '../context/BooksContext';
 import BadgeItem from '../components/BadgeItem';
 

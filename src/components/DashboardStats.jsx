@@ -1,5 +1,9 @@
 import React from 'react';
-import { Layers, BookOpenCheck, Award } from 'lucide-react';
+import {
+  RectangleStackIcon as Layers,
+  BookOpenIcon as BookOpenCheck,
+  TrophyIcon as Award
+} from '@heroicons/react/24/outline';
 
 /**
  * Subcomponente do Dashboard contendo o painel superior de estatísticas rápidas.

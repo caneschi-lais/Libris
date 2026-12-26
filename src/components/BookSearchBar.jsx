@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { Search, Sparkles, BookOpen, RefreshCw, X } from 'lucide-react';
+import {
+  MagnifyingGlassIcon as Search,
+  SparklesIcon as Sparkles,
+  BookOpenIcon as BookOpen,
+  ArrowPathIcon as RefreshCw,
+  XMarkIcon as X
+} from '@heroicons/react/24/outline';
 import { searchBooksWithFallback, searchOpenLibrary } from '../services/bookSearch';
 import capaPadrao from '../assets/capa-padrao.jpeg';
 

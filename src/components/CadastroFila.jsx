@@ -1,5 +1,10 @@
 import React from 'react';
-import { ListPlus, Trash2, BookOpen, Save } from 'lucide-react';
+import {
+  QueueListIcon as ListPlus,
+  TrashIcon as Trash2,
+  BookOpenIcon as BookOpen,
+  CheckCircleIcon as Save
+} from '@heroicons/react/24/outline';
 
 /**
  * Subcomponente de fila de cadastro em lote para exibir itens temporários salvos localmente.

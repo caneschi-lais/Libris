@@ -1,13 +1,13 @@
 import React from 'react';
 import {
-  BookOpen,
-  Layers,
-  Headphones,
-  Compass,
-  Book,
-  Edit3,
-  Trash2
-} from 'lucide-react';
+  BookOpenIcon as BookOpen,
+  RectangleStackIcon as Layers,
+  MusicalNoteIcon as Headphones,
+  GlobeAltIcon as Compass,
+  BookmarkIcon as Book,
+  PencilSquareIcon as Edit3,
+  TrashIcon as Trash2
+} from '@heroicons/react/24/outline';
 
 /**
  * Subcomponente representando uma única linha de dados do livro na tabela da estante.

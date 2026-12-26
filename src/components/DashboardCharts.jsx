@@ -14,7 +14,11 @@ import {
   LineChart, 
   Line 
 } from 'recharts';
-import { ShoppingBag, Layers, Calendar } from 'lucide-react';
+import {
+  ShoppingBagIcon as ShoppingBag,
+  RectangleStackIcon as Layers,
+  CalendarIcon as Calendar
+} from '@heroicons/react/24/outline';
 
 /**
  * Subcomponente do Dashboard contendo os três gráficos analíticos premium Recharts.

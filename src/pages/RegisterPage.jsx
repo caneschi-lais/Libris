@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Lock, UserPlus } from 'lucide-react';
+import {
+  UserIcon as User,
+  EnvelopeIcon as Mail,
+  LockClosedIcon as Lock,
+  UserPlusIcon as UserPlus
+} from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo3.png';
 

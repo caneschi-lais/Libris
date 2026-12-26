@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Inbox } from 'lucide-react';
+import { InboxIcon as Inbox } from '@heroicons/react/24/outline';
 import BookTableFilters from './BookTableFilters';
 import BookTableRow from './BookTableRow';
 import BookGrid from './BookGrid';

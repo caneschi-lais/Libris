@@ -1,5 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, BookOpen, Trophy } from 'lucide-react';
+import {
+  CalendarIcon as Calendar,
+  BookOpenIcon as BookOpen,
+  TrophyIcon as Trophy
+} from '@heroicons/react/24/outline';
 import { useBooksContext } from '../context/BooksContext';
 import BadgeItem from './BadgeItem';
 import DashboardStats from './DashboardStats';

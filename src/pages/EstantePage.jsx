@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 import { useBooksContext } from '../context/BooksContext';
 import BookTable from '../components/BookTable';
 import BookForm from '../components/BookForm';
-import { Plus, Bookmark, Download, Upload } from 'lucide-react';
+import {
+  PlusIcon as Plus,
+  BookmarkIcon as Bookmark,
+  ArrowDownTrayIcon as Download,
+  ArrowUpTrayIcon as Upload
+} from '@heroicons/react/24/outline';
 import { criarLivro, validarLivro } from '../models/book';
 
 export default function EstantePage() {

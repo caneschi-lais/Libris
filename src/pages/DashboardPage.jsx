@@ -1,7 +1,7 @@
 import React from 'react';
 import { useBooksContext } from '../context/BooksContext';
 import Dashboard from '../components/Dashboard';
-import { BarChart3 } from 'lucide-react';
+import { ChartBarIcon as BarChart3 } from '@heroicons/react/24/outline';
 
 export default function DashboardPage() {
   const { books, isLoading } = useBooksContext();

@@ -1,5 +1,9 @@
 import React from 'react';
-import { Clock, Zap, BookOpen } from 'lucide-react';
+import {
+  ClockIcon as Clock,
+  BoltIcon as Zap,
+  BookOpenIcon as BookOpen
+} from '@heroicons/react/24/outline';
 
 /**
  * Subcomponente do Dashboard contendo a seção de ritmo e velocidade de leitura.

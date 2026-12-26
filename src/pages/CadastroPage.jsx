@@ -3,7 +3,11 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useBooksContext } from '../context/BooksContext';
 import BookForm from '../components/BookForm';
 import CadastroFila from '../components/CadastroFila';
-import { PlusCircle, Check, AlertCircle } from 'lucide-react';
+import {
+  PlusCircleIcon as PlusCircle,
+  CheckIcon as Check,
+  ExclamationCircleIcon as AlertCircle
+} from '@heroicons/react/24/outline';
 
 export default function CadastroPage() {
   const { adicionarLivro, adicionarLivros } = useBooksContext();

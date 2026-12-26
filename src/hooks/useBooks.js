@@ -309,7 +309,6 @@ export function useBooks() {
         name: dbAch?.nome || c.name,
         description: dbAch?.descricao || c.description,
         badgeName: dbAch?.imagem || c.badgeName,
-        emoji: dbAch?.emoji || c.emoji,
         target: dbAch?.meta || c.target,
         unlocked: isUnlocked
       };

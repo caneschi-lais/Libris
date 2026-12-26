@@ -1,24 +1,59 @@
 import React, { useState } from 'react';
+import {
+  SparklesIcon,
+  TrophyIcon,
+  BoltIcon,
+  GlobeAltIcon,
+  FireIcon,
+  StarIcon,
+  RectangleStackIcon,
+  MusicalNoteIcon,
+  DevicePhoneMobileIcon,
+  HeartIcon,
+  FlagIcon,
+  ShoppingBagIcon,
+  BookOpenIcon,
+  PaintBrushIcon
+} from '@heroicons/react/24/outline';
+
+const BADGE_FALLBACK_ICONS = {
+  jornada: SparklesIcon,
+  gigante: TrophyIcon,
+  veloz: BoltIcon,
+  ecletico: GlobeAltIcon,
+  maratonista: FireIcon,
+  colecionador: StarIcon,
+  sagas: RectangleStackIcon,
+  ouvinte: MusicalNoteIcon,
+  digital: DevicePhoneMobileIcon,
+  fa: HeartIcon,
+  montanha: FlagIcon,
+  desejos: ShoppingBagIcon,
+  fisico: BookOpenIcon,
+  quadrinhos: PaintBrushIcon
+};
 
 /**
  * Componente interno de cada conquista (Badge) para renderizar dinamicamente.
  */
 export default function BadgeItem({ conquista }) {
   const [imgError, setImgError] = useState(false);
-  const { name, description, unlocked, emoji, badgeName, current, target } = conquista;
+  const { id, name, description, unlocked, badgeName, current, target } = conquista;
 
   // Suporta tanto URL externa (ex: Supabase Storage) quanto arquivo local em src/assets/badges/
   const imageUrl = badgeName?.startsWith('http')
     ? badgeName
     : new URL(`../assets/badges/${badgeName}`, import.meta.url).href;
 
+  const FallbackIcon = BADGE_FALLBACK_ICONS[id] || TrophyIcon;
+
   return (
     <div className="flex flex-col items-center text-center p-4 bg-base-300/20 border border-base-300/40 rounded-3xl transition-all duration-300 hover:border-primary/20 shadow-sm h-full justify-between">
       <div className="relative mb-3 flex items-center justify-center">
         {!imgError ? (
           <div className={`w-20 h-20 rounded-full overflow-hidden border-2 transition-all duration-500 bg-base-300/30 flex items-center justify-center ${
-            unlocked 
-              ? 'border-warning/40 shadow-lg shadow-warning/5 hover:scale-110 hover:border-warning' 
+            unlocked
+              ? 'border-warning/40 shadow-lg shadow-warning/5 hover:scale-110 hover:border-warning'
               : 'border-base-300 filter grayscale opacity-35'
           }`}>
             <img
@@ -29,12 +64,12 @@ export default function BadgeItem({ conquista }) {
             />
           </div>
         ) : (
-          <div 
-            className={`w-20 h-20 rounded-full flex items-center justify-center text-4xl transition-all duration-500 ${
+          <div
+            className={`w-20 h-20 rounded-full flex items-center justify-center transition-all duration-500 ${
               unlocked ? 'bg-primary/20 text-primary scale-110 shadow-lg' : 'bg-base-300/40 text-gray-500 opacity-40'
             }`}
           >
-            {emoji}
+            <FallbackIcon className="w-9 h-9" />
           </div>
         )}
         {unlocked && (
@@ -48,12 +83,12 @@ export default function BadgeItem({ conquista }) {
         <h4 className={`text-xs font-bold ${unlocked ? 'text-base-content' : 'text-base-content/50'}`}>{name}</h4>
         <p className="text-[10px] text-gray-400 mt-1 leading-tight min-h-[32px]">{description}</p>
       </div>
-      
+
       <div className="w-full mt-3">
         {/* Barra de Progresso sutil */}
         <div className="w-full bg-base-300 rounded-full h-1.5 overflow-hidden">
-          <div 
-            className={`h-full rounded-full ${unlocked ? 'bg-success' : 'bg-primary'}`} 
+          <div
+            className={`h-full rounded-full ${unlocked ? 'bg-success' : 'bg-primary'}`}
             style={{ width: `${Math.min(100, (current / target) * 100)}%` }}
           ></div>
         </div>
