@@ -1,8 +1,8 @@
 import React from 'react';
-import { Search } from 'lucide-react';
+import { Search, Table2, LayoutGrid } from 'lucide-react';
 
 /**
- * Subcomponente de cabeçalho da estante contendo campo de busca, ordenador e os selects de filtro cumulativos.
+ * Subcomponente de cabeçalho da estante contendo campo de busca, ordenador, seletor de visualização e os selects de filtro cumulativos.
  */
 export default function BookTableFilters({
   buscaTextual,
@@ -14,7 +14,9 @@ export default function BookTableFilters({
   filtroStatus,
   setFiltroStatus,
   filtroPosse,
-  setFiltroPosse
+  setFiltroPosse,
+  viewMode,
+  setViewMode
 }) {
   return (
     <div className="flex flex-col xl:flex-row gap-4 items-stretch xl:items-center justify-between bg-base-200 p-4 border border-base-300 rounded-2xl shadow-sm">
@@ -93,6 +95,36 @@ export default function BookTableFilters({
             <option value="tenho">💙 Tenho o Livro</option>
             <option value="quero">💛 Quero (Desejos)</option>
           </select>
+        </div>
+
+        {/* Alternador de Visualização: Tabela (sem capas) vs Grade (com capas) */}
+        <div className="join border border-base-300 rounded-xl overflow-hidden bg-base-100" role="group" aria-label="Modo de visualização">
+          <button
+            type="button"
+            onClick={() => setViewMode('tabela')}
+            title="Visualização em Tabela (sem capas)"
+            className={`btn btn-xs md:btn-sm join-item border-none gap-1.5 font-semibold ${
+              viewMode === 'tabela'
+                ? 'btn-primary text-white'
+                : 'btn-ghost text-base-content/60 hover:text-base-content'
+            }`}
+          >
+            <Table2 className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Tabela</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('capas')}
+            title="Visualização em Grade com Capas"
+            className={`btn btn-xs md:btn-sm join-item border-none gap-1.5 font-semibold ${
+              viewMode === 'capas'
+                ? 'btn-primary text-white'
+                : 'btn-ghost text-base-content/60 hover:text-base-content'
+            }`}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Capas</span>
+          </button>
         </div>
       </div>
     </div>

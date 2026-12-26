@@ -26,7 +26,8 @@ function sanitizeBookPayload(item, userId) {
     formato: possui ? item.formato || null : null,
     e_colecao: eColecao,
     nome_colecao: eColecao ? (item.nome_colecao || '').trim() || null : null,
-    volume_colecao: eColecao ? item.volume_colecao || null : null
+    volume_colecao: eColecao ? item.volume_colecao || null : null,
+    capa_url: typeof item.capa_url === 'string' && item.capa_url.trim() ? item.capa_url.trim() : null
   };
 }
 
@@ -198,15 +199,18 @@ export function useBooks() {
   }, [user?.id]);
 
   /**
-   * Atualiza as informações de um livro existente no Supabase.
+   * Atualiza as informações de um livro existente no Supabase (suporta atualização completa ou parcial).
    */
   const atualizarLivro = useCallback(async (id, novosDados) => {
     if (!user?.id) {
       return { success: false, errors: ['Usuário não autenticado.'] };
     }
 
+    const livroAtual = books.find((b) => b.id === id);
+    const dadosMesclados = livroAtual ? { ...livroAtual, ...novosDados } : novosDados;
+
     const payload = {
-      ...sanitizeBookPayload(novosDados, user.id),
+      ...sanitizeBookPayload(dadosMesclados, user.id),
       updated_at: new Date().toISOString()
     };
     delete payload.user_id;
@@ -232,7 +236,7 @@ export function useBooks() {
     });
 
     return { success: true, book: data };
-  }, [user?.id]);
+  }, [user?.id, books]);
 
   /**
    * Remove um livro da lista por ID.

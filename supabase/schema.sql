@@ -17,6 +17,7 @@ create table if not exists public.books (
   e_colecao boolean not null default false,
   nome_colecao text,
   volume_colecao text,
+  capa_url text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

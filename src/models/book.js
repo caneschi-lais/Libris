@@ -18,6 +18,7 @@
  * @property {boolean} e_colecao - Indica se faz parte de uma coleção
  * @property {string} [nome_colecao] - Nome da coleção, se aplicável
  * @property {string|number} [volume_colecao] - Volume da coleção, se aplicável
+ * @property {string|null} [capa_url] - URL externa da capa do livro (opcional)
  */
 
 export const TIPOS_MIDIA = ['Livro', 'HQ', 'Mangá', 'Audiobook'];
@@ -49,6 +50,7 @@ export function criarLivro(dados = {}) {
     e_colecao: eColecao,
     nome_colecao: eColecao ? (dados.nome_colecao || '').trim() : null,
     volume_colecao: eColecao ? dados.volume_colecao || '' : null,
+    capa_url: typeof dados.capa_url === 'string' && dados.capa_url.trim() ? dados.capa_url.trim() : null,
   };
 }
 

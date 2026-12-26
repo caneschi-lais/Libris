@@ -2,7 +2,10 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Inbox } from 'lucide-react';
 import BookTableFilters from './BookTableFilters';
 import BookTableRow from './BookTableRow';
+import BookGrid from './BookGrid';
 import Pagination from './Pagination';
+
+const VIEW_MODE_STORAGE_KEY = 'libris-estante-view';
 
 /**
  * Componente de Tabela de Listagem de Livros do Libris.
@@ -20,8 +23,16 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
   const [filtroStatus, setFiltroStatus] = useState('todos'); // 'todos' | 'Lido' | 'Lendo' | 'Não Lido'
   const [filtroPosse, setFiltroPosse] = useState('todos'); // 'todos' | 'tenho' | 'quero'
   const [sortKey, setSortKey] = useState('titulo-asc');
+  const [viewMode, setViewMode] = useState(() => {
+    const saved = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+    return saved === 'capas' ? 'capas' : 'tabela';
+  });
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8; // 8 itens por página para desktop
+  const itemsPerPage = viewMode === 'capas' ? 12 : 8;
+
+  useEffect(() => {
+    localStorage.setItem(VIEW_MODE_STORAGE_KEY, viewMode);
+  }, [viewMode]);
 
   // 1. Filtragem combinada em tempo real (Busca + Filtros Avançados)
   const filteredBooks = useMemo(() => {
@@ -116,23 +127,31 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
         setFiltroStatus={setFiltroStatus}
         filtroPosse={filtroPosse}
         setFiltroPosse={setFiltroPosse}
+        viewMode={viewMode}
+        setViewMode={setViewMode}
       />
 
-      {/* Tabela de Listagem */}
+      {/* Listagem: Tabela (sem capas) ou Grade (com capas) */}
       <div className="card bg-base-200 border border-base-300 rounded-3xl shadow-xl overflow-hidden">
-        <div className="overflow-x-auto w-full max-h-[600px]">
-
-          {filteredBooks.length === 0 ? (
-            <div className="py-20 text-center flex flex-col items-center justify-center max-w-md mx-auto">
-              <div className="p-4 bg-base-300 rounded-full text-gray-500 mb-4">
-                <Inbox className="h-10 w-10" />
-              </div>
-              <h4 className="text-md font-bold text-base-content mb-1">Nenhum registro encontrado</h4>
-              <p className="text-xs text-gray-400">
-                Nenhum livro corresponde à sua busca ou filtro atual na estante do Libris.
-              </p>
+        {filteredBooks.length === 0 ? (
+          <div className="py-20 text-center flex flex-col items-center justify-center max-w-md mx-auto">
+            <div className="p-4 bg-base-300 rounded-full text-gray-500 mb-4">
+              <Inbox className="h-10 w-10" />
             </div>
-          ) : (
+            <h4 className="text-md font-bold text-base-content mb-1">Nenhum registro encontrado</h4>
+            <p className="text-xs text-gray-400">
+              Nenhum livro corresponde à sua busca ou filtro atual na estante do Libris.
+            </p>
+          </div>
+        ) : viewMode === 'capas' ? (
+          <BookGrid
+            books={paginatedBooks}
+            onEdit={onEdit}
+            onDelete={onDelete}
+            onIncrementPage={onIncrementPage}
+          />
+        ) : (
+          <div className="overflow-x-auto w-full max-h-[600px]">
             <table className="table table-md w-full text-left">
               {/* Cabeçalho */}
               <thead className="bg-base-300/40 text-base-content/70 sticky top-0 z-10 border-b border-base-300">
@@ -162,9 +181,8 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
                 ))}
               </tbody>
             </table>
-          )}
-
-        </div>
+          </div>
+        )}
 
         {/* Painel de Paginação */}
         <Pagination

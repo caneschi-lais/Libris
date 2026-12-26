@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Check, X, BookOpen, AlertCircle } from 'lucide-react';
+import { Plus, Check, X, BookOpen, AlertCircle, Image as ImageIcon, Trash2 } from 'lucide-react';
 import MediaProgressFields from './MediaProgressFields';
 import CollectionFields from './CollectionFields';
+import BookSearchBar from './BookSearchBar';
+import capaPadrao from '../assets/capa-padrao.jpeg';
 
 /**
  * Componente de Formulário para Cadastrar ou Editar um livro no Libris.
@@ -28,6 +30,7 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
   const [eColecao, setEColecao] = useState(false);
   const [nomeColecao, setNomeColecao] = useState('');
   const [volumeColecao, setVolumeColecao] = useState('');
+  const [capaUrl, setCapaUrl] = useState('');
 
   // Estados de erro
   const [erros, setErros] = useState([]);
@@ -48,6 +51,7 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
       setEColecao(livro.e_colecao || false);
       setNomeColecao(livro.nome_colecao || '');
       setVolumeColecao(livro.volume_colecao || '');
+      setCapaUrl(livro.capa_url || '');
       setErros([]);
     } else {
       // Valores padrão para novo livro
@@ -64,9 +68,19 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
       setEColecao(false);
       setNomeColecao('');
       setVolumeColecao('');
+      setCapaUrl('');
       setErros([]);
     }
   }, [livro]);
+
+  // Preenche automaticamente apenas os dados bibliográficos vindos da API
+  const handleSelectBookFromApi = (livroApi) => {
+    if (livroApi.titulo) setTitulo(livroApi.titulo);
+    if (livroApi.autor) setAutor(livroApi.autor);
+    if (livroApi.total_paginas) setTotalPaginas(livroApi.total_paginas);
+    setCapaUrl(livroApi.capa_url || '');
+    setErros([]);
+  };
 
   // Efeito para ajustar campos automáticos quando o status muda
   useEffect(() => {
@@ -121,6 +135,7 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
       e_colecao: eColecao,
       nome_colecao: eColecao ? nomeColecao.trim() : undefined,
       volume_colecao: eColecao ? volumeColecao.trim() : undefined,
+      capa_url: capaUrl.trim() || null,
     };
 
     // Caso seja edição, preservamos o ID original
@@ -156,7 +171,49 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
         </div>
       )}
 
+      {/* Busca Automática via Google Books / Open Library */}
+      <BookSearchBar onSelectBook={handleSelectBookFromApi} />
+
       <form onSubmit={handleFormSubmit} className="space-y-4">
+        {/* Preview e URL da Capa (opcional) */}
+        <div className="flex items-center gap-4 p-3 rounded-2xl bg-base-100/50 border border-base-300">
+          <img
+            src={capaUrl || capaPadrao}
+            alt="Prévia da capa"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = capaPadrao;
+            }}
+            className="w-12 h-16 object-cover rounded-lg border border-base-300 shrink-0 bg-base-200"
+          />
+          <div className="flex-1 min-w-0">
+            <label className="label py-0.5">
+              <span className="label-text text-xs font-semibold text-base-content/70 flex items-center gap-1.5">
+                <ImageIcon className="h-3.5 w-3.5 text-primary" /> URL da Capa (opcional)
+              </span>
+            </label>
+            <div className="flex gap-1.5">
+              <input
+                type="url"
+                placeholder="Preenchida pela busca ou cole uma URL..."
+                value={capaUrl}
+                onChange={(e) => setCapaUrl(e.target.value)}
+                className="input input-bordered input-xs sm:input-sm w-full bg-base-100 text-xs focus:border-primary"
+              />
+              {capaUrl && (
+                <button
+                  type="button"
+                  onClick={() => setCapaUrl('')}
+                  title="Remover capa (usar capa padrão)"
+                  className="btn btn-ghost btn-xs sm:btn-sm text-error px-2"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
         {/* Título */}
         <div className="form-control w-full">
           <label className="label py-1">
