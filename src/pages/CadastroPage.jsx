@@ -75,21 +75,21 @@ export default function CadastroPage() {
         </Link>
 
         {/* Abas Premium para Troca de Modo */}
-        <div className="tabs tabs-boxed bg-base-300 p-1 rounded-2xl w-fit">
-          <button 
+        <div className="tabs tabs-boxed bg-base-300 p-1 rounded-2xl w-full sm:w-fit grid grid-cols-2 sm:inline-grid">
+          <button
             onClick={() => {
               setModo('individual');
               setErrosLote([]);
-            }} 
-            className={`tab tab-md rounded-xl font-bold transition-all ${modo === 'individual' ? 'tab-active bg-primary text-white' : 'text-gray-400 hover:text-white'}`}
+            }}
+            className={`tab tab-sm sm:tab-md rounded-xl font-bold transition-all ${modo === 'individual' ? 'tab-active bg-primary text-white' : 'text-gray-400 hover:text-white'}`}
           >
-            Cadastro Individual
+            Individual
           </button>
-          <button 
-            onClick={() => setModo('lote')} 
-            className={`tab tab-md rounded-xl font-bold transition-all ${modo === 'lote' ? 'tab-active bg-primary text-white' : 'text-gray-400 hover:text-white'}`}
+          <button
+            onClick={() => setModo('lote')}
+            className={`tab tab-sm sm:tab-md rounded-xl font-bold transition-all ${modo === 'lote' ? 'tab-active bg-primary text-white' : 'text-gray-400 hover:text-white'}`}
           >
-            Cadastro em Lote
+            Em Lote
             {fila.length > 0 && (
               <span className="badge badge-secondary badge-sm ml-1.5 font-extrabold">{fila.length}</span>
             )}
@@ -115,7 +115,7 @@ export default function CadastroPage() {
         
         {/* Formulário de Livro */}
         <div className={modo === 'lote' ? 'lg:col-span-5' : ''}>
-          <div className="card bg-base-200 border border-base-300 rounded-3xl p-6 md:p-8 shadow-xl relative">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl relative">
             
             {/* Notificação discreta de inclusão na fila */}
             {feedbackMessage && (

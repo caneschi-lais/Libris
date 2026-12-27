@@ -43,9 +43,9 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-8 px-4">
+    <div className="min-h-[80vh] flex items-center justify-center py-6 sm:py-8 px-2 sm:px-4">
       <div className="card w-full max-w-md bg-base-200 border border-base-300 shadow-2xl rounded-3xl">
-        <div className="card-body p-8 space-y-5">
+        <div className="card-body p-5 sm:p-8 space-y-5">
           <div className="flex flex-col items-center text-center space-y-2">
             <Link to="/">
               <img src={logo} alt="Libris Logo" className="w-16 h-16 rounded-2xl object-contain" />

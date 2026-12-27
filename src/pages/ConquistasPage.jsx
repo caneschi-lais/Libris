@@ -36,7 +36,7 @@ export default function ConquistasPage() {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Cabeçalho e Progresso Geral */}
-      <div className="bg-base-200 border border-base-300 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-base-200 border border-base-300 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
         <div className="space-y-1">
           <h2 className="text-2xl font-black text-base-content flex items-center gap-2.5">
             <Trophy className="h-7 w-7 text-warning" />
@@ -102,8 +102,8 @@ export default function ConquistasPage() {
           </p>
         </div>
       ) : (
-        <div className="card bg-base-200 border border-base-300 p-6 shadow-xl rounded-3xl">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+        <div className="card bg-base-200 border border-base-300 p-4 sm:p-6 shadow-xl rounded-3xl">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-5">
             {conquistasFiltradas.map((conquista) => (
               <BadgeItem key={conquista.id} conquista={conquista} />
             ))}

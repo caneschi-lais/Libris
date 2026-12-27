@@ -325,7 +325,7 @@ export default function EstantePage() {
       {/* Modal de Edição In-Place */}
       {livroEmEdicao && (
         <div className="modal modal-open animate-fadeIn">
-          <div className="modal-box bg-base-200 border border-base-300 max-w-2xl shadow-2xl rounded-3xl relative p-6">
+          <div className="modal-box bg-base-200 border border-base-300 w-11/12 max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl rounded-3xl relative p-4 sm:p-6">
             <button
               onClick={() => setLivroEmEdicao(null)}
               className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-gray-400 hover:text-white"

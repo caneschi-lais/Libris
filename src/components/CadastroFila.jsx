@@ -12,7 +12,7 @@ import {
 export default function CadastroFila({ fila, onRemove, onClear, onSave }) {
   return (
     <div className="lg:col-span-7 flex flex-col animate-fadeIn">
-      <div className="card bg-base-200 border border-base-300 rounded-3xl p-6 shadow-xl flex flex-col h-[585px] justify-between">
+      <div className="card bg-base-200 border border-base-300 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col min-h-[300px] lg:h-[585px] justify-between">
         
         <div className="flex flex-col overflow-hidden">
           {/* Cabeçalho da Fila */}

@@ -15,22 +15,22 @@ export default function Sobre() {
   const logo = useThemeLogo();
 
   return (
-    <div className="min-h-[80vh] flex flex-col justify-center max-w-5xl mx-auto py-12 px-6 space-y-16 animate-fadeIn">
-      
+    <div className="min-h-[80vh] flex flex-col justify-center max-w-5xl mx-auto py-6 sm:py-12 px-2 sm:px-6 space-y-10 sm:space-y-16 animate-fadeIn">
+
       {/* Layout com a Logo (Grid de duas colunas no Desktop) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left">
-        
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center text-left">
+
         {/* Lado Esquerdo: Título, Subtítulo, Copy e Botão */}
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6 order-2 md:order-1">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <Heart className="h-3.5 w-3.5 fill-primary" /> Foco na Leitura, Sem Distrações
           </div>
-          
+
           <div className="space-y-2">
-            <h1 className="text-5xl md:text-6xl font-black tracking-tight text-base-content">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-base-content">
               Libris
             </h1>
-            <p className="text-xl md:text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <p className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               Onde suas leituras encontram seus dados.
             </p>
           </div>
@@ -39,11 +39,11 @@ export default function Sobre() {
             O Libris foi projetado como um refúgio analítico para os amantes da leitura. Longe do ruído das redes sociais, dos algoritmos de recomendação e da pressão por avaliações, este é o seu espaço privado para quantificar páginas, organizar volumes e visualizar o seu ritmo literário com total clareza e minimalismo. De livros físicos a mangás, gerencie sua jornada no seu próprio tempo.
           </p>
 
-          <div className="pt-2 flex flex-wrap gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
             {isAuthenticated ? (
               <button
                 onClick={() => navigate('/dashboard')}
-                className="btn btn-primary btn-md md:btn-lg shadow-xl text-white font-extrabold px-10 rounded-2xl hover:scale-105 transition-transform duration-200"
+                className="btn btn-primary btn-md md:btn-lg w-full sm:w-auto shadow-xl text-white font-extrabold px-10 rounded-2xl hover:scale-105 transition-transform duration-200"
               >
                 Acessar Minha Estante
               </button>
@@ -51,13 +51,13 @@ export default function Sobre() {
               <>
                 <button
                   onClick={() => navigate('/login')}
-                  className="btn btn-primary btn-md md:btn-lg shadow-xl text-white font-extrabold px-8 rounded-2xl hover:scale-105 transition-transform duration-200"
+                  className="btn btn-primary btn-md md:btn-lg w-full sm:w-auto shadow-xl text-white font-extrabold px-8 rounded-2xl hover:scale-105 transition-transform duration-200"
                 >
                   Entrar
                 </button>
                 <button
                   onClick={() => navigate('/registrar')}
-                  className="btn btn-outline btn-md md:btn-lg font-bold px-8 rounded-2xl hover:scale-105 transition-transform duration-200"
+                  className="btn btn-outline btn-md md:btn-lg w-full sm:w-auto font-bold px-8 rounded-2xl hover:scale-105 transition-transform duration-200"
                 >
                   Criar Conta
                 </button>
@@ -67,8 +67,8 @@ export default function Sobre() {
         </div>
 
         {/* Lado Direito: Logo Oficial do Libris com sombra profunda */}
-        <div className="flex justify-center md:justify-end">
-          <div className="relative group max-w-sm md:max-w-md w-full">
+        <div className="flex justify-center md:justify-end order-1 md:order-2">
+          <div className="relative group max-w-[220px] sm:max-w-xs md:max-w-md w-full">
             <div className="absolute -inset-1.5 bg-gradient-to-r from-primary to-secondary rounded-3xl blur opacity-25 group-hover:opacity-35 transition duration-1000"></div>
             <img 
               src={logo} 

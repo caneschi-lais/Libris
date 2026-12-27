@@ -67,7 +67,7 @@ export default function CollectionFields({
 
         {/* Exibição Condicional: Detalhes de Coleção */}
         {eColecao && (
-          <div className="grid grid-cols-2 gap-2 mt-3 animate-fadeIn">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 animate-fadeIn">
             <div className="form-control w-full">
               <label className="label py-0 pb-1">
                 <span className="label-text text-gray-400 text-xs">Coleção *</span>

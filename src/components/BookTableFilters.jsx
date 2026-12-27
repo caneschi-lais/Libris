@@ -55,13 +55,13 @@ export default function BookTableFilters({
       </div>
 
       {/* Grupo de Filtros Selects */}
-      <div className="flex flex-wrap gap-2.5 items-center self-start xl:self-auto w-full xl:w-auto justify-start xl:justify-end">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 items-center w-full xl:w-auto xl:justify-end">
         {/* Filtro 1: Tipo de Mídia */}
-        <div className="form-control">
+        <div className="form-control w-full sm:w-auto">
           <select
             value={filtroMidia}
             onChange={(e) => setFiltroMidia(e.target.value)}
-            className="select select-bordered select-xs md:select-sm bg-base-100 text-2xs md:text-xs font-semibold text-base-content focus:border-primary"
+            className="select select-bordered select-xs md:select-sm w-full sm:w-auto bg-base-100 text-2xs md:text-xs font-semibold text-base-content focus:border-primary"
             title="Filtrar por Mídia"
           >
             <option value="todos">Mídia: Todos</option>
@@ -73,11 +73,11 @@ export default function BookTableFilters({
         </div>
 
         {/* Filtro 2: Progresso de Leitura */}
-        <div className="form-control">
+        <div className="form-control w-full sm:w-auto">
           <select
             value={filtroStatus}
             onChange={(e) => setFiltroStatus(e.target.value)}
-            className="select select-bordered select-xs md:select-sm bg-base-100 text-2xs md:text-xs font-semibold text-base-content focus:border-primary"
+            className="select select-bordered select-xs md:select-sm w-full sm:w-auto bg-base-100 text-2xs md:text-xs font-semibold text-base-content focus:border-primary"
             title="Filtrar por Leitura"
           >
             <option value="todos">Leitura: Todos</option>
@@ -88,11 +88,11 @@ export default function BookTableFilters({
         </div>
 
         {/* Filtro 3: Posse */}
-        <div className="form-control">
+        <div className="form-control w-full sm:w-auto">
           <select
             value={filtroPosse}
             onChange={(e) => setFiltroPosse(e.target.value)}
-            className="select select-bordered select-xs md:select-sm bg-base-100 text-2xs md:text-xs font-semibold text-base-content focus:border-primary"
+            className="select select-bordered select-xs md:select-sm w-full sm:w-auto bg-base-100 text-2xs md:text-xs font-semibold text-base-content focus:border-primary"
             title="Filtrar por Posse"
           >
             <option value="todos">Posse: Todos</option>
@@ -102,7 +102,7 @@ export default function BookTableFilters({
         </div>
 
         {/* Alternador de Visualização: Tabela (sem capas) vs Grade (com capas) */}
-        <div className="join border border-base-300 rounded-xl overflow-hidden bg-base-100" role="group" aria-label="Modo de visualização">
+        <div className="join border border-base-300 rounded-xl overflow-hidden bg-base-100 w-full sm:w-auto grid grid-cols-2 sm:inline-flex" role="group" aria-label="Modo de visualização">
           <button
             type="button"
             onClick={() => setViewMode('tabela')}
@@ -114,7 +114,7 @@ export default function BookTableFilters({
             }`}
           >
             <TableCellsIcon className="h-4 w-4" />
-            <span className="hidden sm:inline">Tabela</span>
+            <span>Tabela</span>
           </button>
           <button
             type="button"
@@ -127,7 +127,7 @@ export default function BookTableFilters({
             }`}
           >
             <Squares2X2Icon className="h-4 w-4" />
-            <span className="hidden sm:inline">Capas</span>
+            <span>Capas</span>
           </button>
         </div>
       </div>

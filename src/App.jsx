@@ -39,12 +39,12 @@ function AppLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-base-100 flex flex-col">
+    <div className="min-h-screen bg-base-100 flex flex-col overflow-x-hidden">
       {/* Exibe a Navbar apenas nas rotas internas */}
       {!hideNavbar && <Navbar />}
 
       {/* Main Container */}
-      <main className="flex-1 p-6 max-w-7xl mx-auto w-full">
+      <main className="flex-1 px-3 py-4 sm:px-6 sm:py-6 max-w-7xl mx-auto w-full">
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Sobre />} />

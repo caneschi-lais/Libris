@@ -37,18 +37,21 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
 
   return (
     <tr className="hover:bg-base-300/20 transition-colors">
-      {/* Título */}
-      <td className="font-semibold text-base-content max-w-[200px] truncate py-4">
-        {livro.titulo}
+      {/* Título (com autor em subtítulo no mobile) */}
+      <td className="font-semibold text-base-content max-w-[140px] sm:max-w-[200px] py-3 sm:py-4">
+        <span className="block truncate text-xs sm:text-sm" title={livro.titulo}>{livro.titulo}</span>
+        <span className="block sm:hidden text-[11px] font-normal text-base-content/60 truncate" title={livro.autor}>
+          {livro.autor}
+        </span>
       </td>
 
       {/* Autor */}
-      <td className="text-base-content/80 max-w-[150px] truncate py-4">
+      <td className="text-base-content/80 max-w-[150px] truncate py-3 sm:py-4 hidden sm:table-cell">
         {livro.autor}
       </td>
 
       {/* Tipo de Mídia */}
-      <td className="py-4">
+      <td className="py-3 sm:py-4 hidden md:table-cell">
         <span className="flex items-center gap-1.5 text-xs font-medium text-base-content/80">
           {getMediaIcon(livro.tipo_midia)}
           {livro.tipo_midia}
@@ -56,7 +59,7 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
       </td>
 
       {/* Coleção */}
-      <td className="py-4">
+      <td className="py-3 sm:py-4 hidden xl:table-cell">
         {livro.e_colecao && livro.nome_colecao ? (
           <div
             className="badge badge-secondary badge-outline text-2xs font-semibold py-2.5 px-2.5 max-w-[150px]"
@@ -70,7 +73,7 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
       </td>
 
       {/* Volume */}
-      <td className="py-4 text-xs font-semibold text-base-content/80">
+      <td className="py-3 sm:py-4 text-xs font-semibold text-base-content/80 hidden xl:table-cell">
         {livro.e_colecao && livro.volume_colecao ? (
           <span>{livro.volume_colecao}</span>
         ) : (
@@ -79,7 +82,7 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
       </td>
 
       {/* Formato / Posse */}
-      <td className="py-4">
+      <td className="py-3 sm:py-4 hidden lg:table-cell">
         {livro.possui_o_livro ? (
           <span className={`badge text-2xs font-semibold py-2 px-2.5 border-none ${livro.formato === 'Físico' ? 'bg-primary/15 text-primary' : 'bg-accent/15 text-accent'
             }`}>
@@ -93,16 +96,16 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
       </td>
 
       {/* Páginas */}
-      <td className="py-4 text-xs font-semibold text-base-content/85">
+      <td className="py-3 sm:py-4 text-xs font-semibold text-base-content/85 hidden lg:table-cell">
         {livro.total_paginas}
       </td>
 
       {/* Progresso */}
-      <td className="py-4">
-        <div className="flex flex-col gap-1 w-full max-w-[220px]">
-          <span className="text-2xs font-bold text-base-content/80">{progressoTexto}</span>
+      <td className="py-3 sm:py-4">
+        <div className="flex flex-col gap-1 w-full min-w-[90px] max-w-[220px]">
+          <span className="text-[10px] sm:text-2xs font-bold text-base-content/80 truncate">{progressoTexto}</span>
           <progress
-            className={`progress w-full h-2.5 ${progressClass}`}
+            className={`progress w-full h-2 sm:h-2.5 ${progressClass}`}
             value={livro.status_leitura === 'Lido' ? 100 : percentual}
             max="100"
           ></progress>
@@ -110,28 +113,28 @@ export default function BookTableRow({ livro, onEdit, onDelete, onIncrementPage 
       </td>
 
       {/* Ações */}
-      <td className="py-4 text-right">
-        <div className="flex items-center justify-end gap-1.5">
+      <td className="py-3 sm:py-4 text-right">
+        <div className="flex items-center justify-end gap-1 sm:gap-1.5">
           {/* Progresso Rápido (Apenas se não lido ou lendo) */}
           {livro.status_leitura !== 'Lido' && (
-            <div className="join mr-2 shadow-sm">
+            <div className="join sm:mr-2 shadow-sm">
               <button
                 onClick={() => onIncrementPage(livro, 10)}
-                className="btn btn-xs btn-outline btn-info font-bold join-item"
+                className="btn btn-xs btn-outline btn-info font-bold join-item px-1.5 sm:px-2"
                 title={`Incrementar +10 ${unidade}`}
               >
                 +10
               </button>
               <button
                 onClick={() => onIncrementPage(livro, 50)}
-                className="btn btn-xs btn-outline btn-info font-bold join-item"
+                className="btn btn-xs btn-outline btn-info font-bold join-item hidden sm:inline-flex"
                 title={`Incrementar +50 ${unidade}`}
               >
                 +50
               </button>
               <button
                 onClick={() => onIncrementPage(livro, livro.total_paginas - livro.pagina_atual)}
-                className="btn btn-xs btn-outline btn-success font-bold join-item"
+                className="btn btn-xs btn-outline btn-success font-bold join-item px-1.5 sm:px-2"
                 title="Marcar como Lido"
               >
                 ✓

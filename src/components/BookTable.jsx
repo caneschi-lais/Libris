@@ -157,15 +157,15 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
               {/* Cabeçalho */}
               <thead className="bg-base-300/40 text-base-content/70 sticky top-0 z-10 border-b border-base-300">
                 <tr>
-                  <th className="font-bold py-4">Título</th>
-                  <th className="font-bold py-4">Autor</th>
-                  <th className="font-bold py-4">Mídia</th>
-                  <th className="font-bold py-4">Coleção</th>
-                  <th className="font-bold py-4">Volume</th>
-                  <th className="font-bold py-4">Formato</th>
-                  <th className="font-bold py-4">Páginas</th>
-                  <th className="font-bold py-4 w-1/4">Progresso</th>
-                  <th className="font-bold py-4 text-right">Ações</th>
+                  <th className="font-bold py-3 sm:py-4">Título</th>
+                  <th className="font-bold py-3 sm:py-4 hidden sm:table-cell">Autor</th>
+                  <th className="font-bold py-3 sm:py-4 hidden md:table-cell">Mídia</th>
+                  <th className="font-bold py-3 sm:py-4 hidden xl:table-cell">Coleção</th>
+                  <th className="font-bold py-3 sm:py-4 hidden xl:table-cell">Volume</th>
+                  <th className="font-bold py-3 sm:py-4 hidden lg:table-cell">Formato</th>
+                  <th className="font-bold py-3 sm:py-4 hidden lg:table-cell">Páginas</th>
+                  <th className="font-bold py-3 sm:py-4 md:w-1/4">Progresso</th>
+                  <th className="font-bold py-3 sm:py-4 text-right">Ações</th>
                 </tr>
               </thead>
 
