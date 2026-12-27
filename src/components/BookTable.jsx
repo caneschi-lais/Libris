@@ -29,7 +29,7 @@ export default function BookTable({ books, onEdit, onDelete, onIncrementPage }) 
     return saved === 'capas' ? 'capas' : 'tabela';
   });
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = viewMode === 'capas' ? 12 : 8;
+  const itemsPerPage = viewMode === 'capas' ? 18 : 8;
 
   useEffect(() => {
     localStorage.setItem(VIEW_MODE_STORAGE_KEY, viewMode);

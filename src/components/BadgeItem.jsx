@@ -43,7 +43,7 @@ export default function BadgeItem({ conquista }) {
   // Suporta tanto URL externa (ex: Supabase Storage) quanto arquivo local .webp em src/assets/badges/
   const normalizedBadge = badgeName?.startsWith('http')
     ? badgeName
-    : badgeName?.replace(/\.png$/i, '.webp');
+    : badgeName?.replace(/\.(png|jpe?g)$/i, '.webp');
 
   const imageUrl = normalizedBadge?.startsWith('http')
     ? normalizedBadge

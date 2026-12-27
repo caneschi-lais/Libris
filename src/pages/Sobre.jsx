@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   ChartBarIcon as BarChart3,
   AdjustmentsHorizontalIcon as ToggleLeft,
-  ShieldCheckIcon as ShieldCheck,
+  TrophyIcon,
   HeartIcon as Heart
 } from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
@@ -100,10 +100,10 @@ export default function Sobre() {
 
         <div className="flex flex-col items-start text-left space-y-2 p-5 bg-base-200/40 rounded-2xl border border-base-300/40 hover:border-accent/20 transition-all duration-300">
           <div className="p-2.5 bg-accent/10 rounded-xl text-accent">
-            <ShieldCheck className="h-5 w-5" />
+            <TrophyIcon className="h-5 w-5" />
           </div>
-          <h3 className="text-sm font-bold text-base-content">Privacidade Absoluta</h3>
-          <p className="text-xs text-gray-400 leading-relaxed">Sua estante é privada e protegida por conta individual, mantendo seus livros e conquistas isolados com segurança.</p>
+          <h3 className="text-sm font-bold text-base-content">Conquistas Literárias</h3>
+          <p className="text-xs text-gray-400 leading-relaxed">Desbloqueie medalhas exclusivas conforme conclui livros, sagas, páginas e desafios da sua jornada.</p>
         </div>
       </div>
 
