@@ -9,22 +9,38 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--b1));
+  background: oklch(var(--b1));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--b3));
+  background: oklch(var(--b3));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--bc) / 0.3);
+  background: oklch(var(--bc) / 0.3);
 }
 
-/* Smooth page transitions and selections */
+/* Smooth page transitions and selections (DaisyUI v4 usa oklch) */
 ::selection {
-  background-color: hsl(var(--p));
-  color: hsl(var(--pc));
+  background-color: oklch(var(--p));
+  color: oklch(var(--pc));
+}
+
+::-moz-selection {
+  background-color: oklch(var(--p));
+  color: oklch(var(--pc));
+}
+
+/* Destaque estilo marca-texto amarelo ao selecionar no tema Caderno */
+[data-theme="caderno"] ::selection {
+  background-color: #f4d35e;
+  color: #1b2432;
+}
+
+[data-theme="caderno"] ::-moz-selection {
+  background-color: #f4d35e;
+  color: #1b2432;
 }
 
 html {
@@ -111,6 +127,10 @@ html {
 [data-theme="caderno"] .progress {
   border: 1.5px solid #1b2432;
   background-color: #f3ecda;
+}
+
+[data-theme="caderno"] .label-text {
+  color: #1b2432;
 }
 
 [data-theme="caderno"] .text-gray-400,

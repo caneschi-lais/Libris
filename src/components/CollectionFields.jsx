@@ -22,7 +22,7 @@ export default function CollectionFields({
       <div className="card bg-base-300/40 p-4 border border-base-300 rounded-2xl flex flex-col justify-between">
         <div className="form-control">
           <label className="label cursor-pointer justify-between p-0">
-            <span className="label-text font-semibold text-gray-300">Possui o livro?</span>
+            <span className="label-text font-semibold text-base-content/85">Possui o livro?</span>
             <input
               type="checkbox"
               checked={possuiLivro}
@@ -55,7 +55,7 @@ export default function CollectionFields({
       <div className="card bg-base-300/40 p-4 border border-base-300 rounded-2xl flex flex-col justify-between">
         <div className="form-control">
           <label className="label cursor-pointer justify-between p-0">
-            <span className="label-text font-semibold text-gray-300">É uma coleção?</span>
+            <span className="label-text font-semibold text-base-content/85">É uma coleção?</span>
             <input
               type="checkbox"
               checked={eColecao}

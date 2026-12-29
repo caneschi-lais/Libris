@@ -24,7 +24,7 @@ export default function MediaProgressFields({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="form-control w-full">
           <label className="label py-1">
-            <span className="label-text font-semibold text-gray-300">Tipo de Mídia</span>
+            <span className="label-text font-semibold text-base-content/85">Tipo de Mídia</span>
           </label>
           <select
             value={tipoMidia}
@@ -39,7 +39,7 @@ export default function MediaProgressFields({
 
         <div className="form-control w-full">
           <label className="label py-1">
-            <span className="label-text font-semibold text-gray-300">Status de Leitura</span>
+            <span className="label-text font-semibold text-base-content/85">Status de Leitura</span>
           </label>
           <select
             value={statusLeitura}
@@ -57,7 +57,7 @@ export default function MediaProgressFields({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="form-control w-full">
           <label className="label py-1">
-            <span className="label-text font-semibold text-gray-300">
+            <span className="label-text font-semibold text-base-content/85">
               {tipoMidia === 'Audiobook' ? 'Total de Minutos *' : 'Total de Páginas *'}
             </span>
           </label>
@@ -76,7 +76,7 @@ export default function MediaProgressFields({
         {statusLeitura === 'Lendo' && (
           <div className="form-control w-full animate-fadeIn">
             <label className="label py-1">
-              <span className="label-text font-semibold text-gray-300">
+              <span className="label-text font-semibold text-base-content/85">
                 {tipoMidia === 'Audiobook' ? 'Minuto Atual' : 'Página Atual'}
               </span>
             </label>
@@ -97,7 +97,7 @@ export default function MediaProgressFields({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
           <div className="form-control w-full">
             <label className="label py-1">
-              <span className="label-text font-semibold text-gray-300 text-xs">Data de Início</span>
+              <span className="label-text font-semibold text-base-content/85 text-xs">Data de Início</span>
             </label>
             <input
               type="date"
@@ -111,7 +111,7 @@ export default function MediaProgressFields({
           {statusLeitura === 'Lido' && (
             <div className="form-control w-full animate-fadeIn">
               <label className="label py-1">
-                <span className="label-text font-semibold text-gray-300 text-xs">Data de Término</span>
+                <span className="label-text font-semibold text-base-content/85 text-xs">Data de Término</span>
               </label>
               <input
                 type="date"

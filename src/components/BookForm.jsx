@@ -225,7 +225,7 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
         {/* Título */}
         <div className="form-control w-full">
           <label className="label py-1">
-            <span className="label-text font-semibold text-gray-300">Título *</span>
+            <span className="label-text font-semibold text-base-content/85">Título *</span>
           </label>
           <input
             type="text"
@@ -240,7 +240,7 @@ export default function BookForm({ livro, onSubmit, onCancel, submitLabel }) {
         {/* Autor */}
         <div className="form-control w-full">
           <label className="label py-1">
-            <span className="label-text font-semibold text-gray-300">Autor *</span>
+            <span className="label-text font-semibold text-base-content/85">Autor *</span>
           </label>
           <input
             type="text"
